@@ -9,7 +9,9 @@ import (
 	"go.minekube.com/gate/pkg/util/errs"
 )
 
-const MaxLengthPacks = 64
+// MaxLengthPacks limits client-supplied known packs to bound decode work and
+// allocation while leaving enough headroom for large modpacks.
+const MaxLengthPacks = 256
 
 // ErrTooManyPacks is returned when sends too many packs.
 var ErrTooManyPacks = errs.NewSilentErr("too many packs")
