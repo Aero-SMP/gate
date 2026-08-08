@@ -130,14 +130,21 @@ Visit the website https://gate.minekube.com/ for more information.`
 		// Create or get logger
 
 		var log logr.Logger
+		var runtimeLevel *zap.AtomicLevel
 		if log, err = logr.FromContext(c.Context); err != nil {
-			log, err = newLogger(debug, verbosity)
+			var level zap.AtomicLevel
+			log, level, err = newLogger(debug, verbosity)
 
 			if err != nil {
 				return cli.Exit(fmt.Errorf("error creating zap logger: %w", err), 1)
 			}
+			runtimeLevel = &level
 
 			c.Context = logr.NewContext(c.Context, log)
+		}
+		if runtimeLevel != nil {
+			stopVerbosityToggle := startVerbosityToggle(c.Context, log, *runtimeLevel, verbosity)
+			defer stopVerbosityToggle()
 		}
 
 		// Log startup information
@@ -188,14 +195,15 @@ func initViper(c *cli.Context, configFile string) (*viper.Viper, error) {
 
 // newLogger returns a new zap logger with a modified production
 // or development default config to ensure human readability.
-func newLogger(debug bool, v int) (l logr.Logger, err error) {
+func newLogger(debug bool, v int) (l logr.Logger, level zap.AtomicLevel, err error) {
 	var cfg zap.Config
 	if debug {
 		cfg = zap.NewDevelopmentConfig()
 	} else {
 		cfg = zap.NewProductionConfig()
 	}
-	cfg.Level = zap.NewAtomicLevelAt(zapcore.Level(-v))
+	level = zap.NewAtomicLevelAt(zapcore.Level(-v))
+	cfg.Level = level
 
 	cfg.Encoding = "console"
 	cfg.EncoderConfig.EncodeLevel = zapcore.CapitalColorLevelEncoder
@@ -203,8 +211,8 @@ func newLogger(debug bool, v int) (l logr.Logger, err error) {
 
 	zl, err := cfg.Build()
 	if err != nil {
-		return logr.Discard(), err
+		return logr.Discard(), level, err
 	}
 
-	return zapr.NewLogger(zl), nil
+	return zapr.NewLogger(zl), level, nil
 }
