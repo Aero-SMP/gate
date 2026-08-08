@@ -29,6 +29,7 @@ import (
 	jproxy "go.minekube.com/gate/pkg/edition/java/proxy"
 	"go.minekube.com/gate/pkg/gate/config"
 	"go.minekube.com/gate/pkg/internal/otelutil"
+	"go.minekube.com/gate/pkg/internal/pyroscopeutil"
 	"go.minekube.com/gate/pkg/internal/reload"
 	"go.minekube.com/gate/pkg/runtime/process"
 	connectcfg "go.minekube.com/gate/pkg/util/connectutil/config"
@@ -413,6 +414,19 @@ func Start(ctx context.Context, opts ...StartOption) error {
 		return fmt.Errorf("error initializing OpenTelemetry: %w", err)
 	}
 	defer otelShutdown()
+
+	// Continuous profiling is optional and deliberately non-fatal: a telemetry
+	// backend must never decide whether the proxy is allowed to start.
+	stopProfiler, profileErr := pyroscopeutil.Init()
+	if profileErr != nil {
+		log.Error(profileErr, "failed to initialize continuous profiling")
+	} else {
+		defer func() {
+			if stopErr := stopProfiler(); stopErr != nil {
+				log.Error(stopErr, "failed to stop continuous profiling")
+			}
+		}()
+	}
 
 	// Setup auto config reload if enabled.
 	err = setupAutoConfigReload(
