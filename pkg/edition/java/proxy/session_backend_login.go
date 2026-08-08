@@ -2,6 +2,7 @@ package proxy
 
 import (
 	"errors"
+	"fmt"
 	"reflect"
 
 	"go.minekube.com/gate/pkg/edition/java/internal/velocity"
@@ -319,10 +320,23 @@ func (b *backendLoginSessionHandler) handleServerLoginSuccess() {
 		if ok {
 			serverMc.SetAutoReading(false)
 			csh.doSwitch().ThenAccept(func(any) {
+				if flushErr := finishClientConfigSwitch(player, b.serverConn); flushErr != nil {
+					fail(flushErr)
+					return
+				}
 				serverMc.SetAutoReading(true)
 			})
 		}
 	}
+}
+
+func finishClientConfigSwitch(player *connectedPlayer, serverConn *serverConnection) error {
+	ash := player.ActiveSessionHandler()
+	configHandler, ok := ash.(*clientConfigSessionHandler)
+	if !ok {
+		return fmt.Errorf("expected client config session handler after switch, got %T", ash)
+	}
+	return configHandler.flushQueuedPluginMessagesTo(serverConn)
 }
 
 func (b *backendLoginSessionHandler) Disconnected() {

@@ -90,6 +90,34 @@ func TestClientConfigForwardsPluginMessagesAfterBackendReady(t *testing.T) {
 	}
 }
 
+func TestFinishClientConfigSwitchFlushesQueuedModRegistration(t *testing.T) {
+	handler, player, serverConn, backendConn := newTestConfigHandler(t)
+
+	player.mu.Lock()
+	player.connInFlight = serverConn
+	player.mu.Unlock()
+	player.SetActiveSessionHandler(state.Config, handler)
+
+	handler.handlePluginMessage(&plugin.Message{
+		Channel: "neoforge:register",
+		Data:    []byte("client mod channels"),
+	})
+	if got := len(backendConn.writtenPackets); got != 0 {
+		t.Fatalf("mod registration was written before config switch completed: got %d packets", got)
+	}
+
+	if err := finishClientConfigSwitch(player, serverConn); err != nil {
+		t.Fatalf("finish client config switch: %v", err)
+	}
+	if got := len(backendConn.writtenPackets); got != 1 {
+		t.Fatalf("queued mod registrations written to backend = %d, want 1", got)
+	}
+	got := backendConn.writtenPackets[0].(*plugin.Message)
+	if got.Channel != "neoforge:register" || string(got.Data) != "client mod channels" {
+		t.Fatalf("flushed packet = %q %q", got.Channel, string(got.Data))
+	}
+}
+
 func TestClientConfigBackendFinishReplaysClientBrandAndSwitchesOnlyOutboundState(t *testing.T) {
 	handler, player, serverConn, backendConn := newTestConfigHandler(t)
 	player.setClientBrand("vanilla")
