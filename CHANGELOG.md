@@ -1,5 +1,1101 @@
 # Changelog
 
+## [0.84.0](https://github.com/Aero-SMP/gate/compare/v0.83.4...v0.84.0) (2026-12-02)
+
+
+### Features
+
+* add Minecraft 26.3 (protocol 777) support + fail-closed unknown-protocol handling ([#1139](https://github.com/Aero-SMP/gate/issues/1139)) ([37e1c80](https://github.com/Aero-SMP/gate/commit/37e1c80370f30e755495c989855845dae7909440))
+* **bedrock:** allow an opt-in leading dot in usernames ([6b8ab54](https://github.com/Aero-SMP/gate/commit/6b8ab5422943d704a0fc15ece784fd8109d8d671))
+* **bedrock:** allow an opt-in leading dot in usernames ([2e99394](https://github.com/Aero-SMP/gate/commit/2e9939440c61c5c88c988d6d4b55bae47d4badef))
+* **bedrock:** make the backendFloodgate link-promotion decision visible per join ([#1376](https://github.com/Aero-SMP/gate/issues/1376)) ([0bb23a6](https://github.com/Aero-SMP/gate/commit/0bb23a62a4b0ae9e2f834dd4ba7187e9b2f4fe81))
+* **bedrock:** opt-in backend identity a backend Floodgate can resolve ([5fc466a](https://github.com/Aero-SMP/gate/commit/5fc466a0cb8445023c6796f70606ee6da2821991))
+* **bedrock:** opt-in backend identity a backend Floodgate can resolve ([fd41aaa](https://github.com/Aero-SMP/gate/commit/fd41aaae9817f444a88835bd2589c7053b12ffde)), closes [#1389](https://github.com/Aero-SMP/gate/issues/1389)
+* **bedrock:** opt-in backend identity a backend Floodgate can resolve ([#1391](https://github.com/Aero-SMP/gate/issues/1391)) ([5fc466a](https://github.com/Aero-SMP/gate/commit/5fc466a0cb8445023c6796f70606ee6da2821991))
+* **config:** add config.permissions to grant builtin commands per player ([#1345](https://github.com/Aero-SMP/gate/issues/1345)) ([8817fe5](https://github.com/Aero-SMP/gate/commit/8817fe526aba7ce0e67f99840f140fdb3648c0b1))
+* **config:** allow overriding the advertised version name ([de49230](https://github.com/Aero-SMP/gate/commit/de49230080ddf2905f24613a6d367379e190fb5a))
+* **config:** allow overriding the advertised version name ([4509cc0](https://github.com/Aero-SMP/gate/commit/4509cc07dff2f5ebd3dbcff1396fcf0253a9e2d3))
+* **config:** make the builtin-command permission refusal message configurable ([#1358](https://github.com/Aero-SMP/gate/issues/1358)) ([1e0cc32](https://github.com/Aero-SMP/gate/commit/1e0cc32db70cbeda41ad5f717f9be7811140235f))
+* **gate:** generate a config file on first start behind --init-config ([#1339](https://github.com/Aero-SMP/gate/issues/1339)) ([ab04761](https://github.com/Aero-SMP/gate/commit/ab04761e8a06049b96cc30f7a375486081d217f8))
+* make the backend server brand suffix configurable and overridable per session ([#1381](https://github.com/Aero-SMP/gate/issues/1381)) ([e7fe3df](https://github.com/Aero-SMP/gate/commit/e7fe3df14f68469434d80df95000ca0f195b6e7c))
+* **netmc:** expose bounded terminal I/O diagnostics ([#1156](https://github.com/Aero-SMP/gate/issues/1156)) ([1878ee8](https://github.com/Aero-SMP/gate/commit/1878ee895b59111be05c7542f29f3f12192a8d3a))
+* scope offline username blacklist to Connect ([#1069](https://github.com/Aero-SMP/gate/issues/1069)) ([8a45711](https://github.com/Aero-SMP/gate/commit/8a45711b547fbe6b5033c525119dc77e463a377f))
+* **telemetry:** observe privacy-safe Java connection bytes ([#1045](https://github.com/Aero-SMP/gate/issues/1045)) ([10e7c0e](https://github.com/Aero-SMP/gate/commit/10e7c0e83f3d6070cec8a64bdb52ff9209214723))
+
+
+### Bug Fixes
+
+* **bedrock:** close the Geyser update temp file before replacing the JAR ([#1396](https://github.com/Aero-SMP/gate/issues/1396)) ([02ab7a6](https://github.com/Aero-SMP/gate/commit/02ab7a600d3dcbd0d1f645986fd32bf25e85eac5))
+* **bedrock:** drain managed Geyser connection notifications ([#1318](https://github.com/Aero-SMP/gate/issues/1318)) ([2867088](https://github.com/Aero-SMP/gate/commit/2867088a9b2763360a13b4e31ddeb4741798e619))
+* **bedrock:** fail closed when managed listener exits ([#1063](https://github.com/Aero-SMP/gate/issues/1063)) ([67ec00d](https://github.com/Aero-SMP/gate/commit/67ec00dd6445d64b4a2d5a8dc9b43c50ea519bc5))
+* **bedrock:** fail fast when the managed Bedrock UDP port is already in use ([#1190](https://github.com/Aero-SMP/gate/issues/1190)) ([189bf79](https://github.com/Aero-SMP/gate/commit/189bf7901156ab230cffacfae1b78cc77a8e2d50))
+* **bedrock:** warn when a dot usernameFormat will be rewritten to an underscore ([#1384](https://github.com/Aero-SMP/gate/issues/1384)) ([73351d0](https://github.com/Aero-SMP/gate/commit/73351d02ba0b7e986a3f60b69d2eaf429fc7f5c5))
+* **bedrock:** withhold Floodgate plugin messages a backend Floodgate would kick on ([f6159f4](https://github.com/Aero-SMP/gate/commit/f6159f4947f02b5627a2e84b9c85def5eb96e097))
+* **bedrock:** withhold Floodgate plugin messages without backendFloodgate ([#1379](https://github.com/Aero-SMP/gate/issues/1379)) ([d84488a](https://github.com/Aero-SMP/gate/commit/d84488a0e56da95f942b6e35cf661c3bfb5cb1f3))
+* **brigadier:** map Minecraft 26.3 command argument types ([#1229](https://github.com/Aero-SMP/gate/issues/1229)) ([785e704](https://github.com/Aero-SMP/gate/commit/785e7043c78f10e6a891d9cfcda270de4be89da7))
+* **bungeecord:** write the ServerIP port as the unsigned 16-bit value it is ([#1172](https://github.com/Aero-SMP/gate/issues/1172)) ([2464457](https://github.com/Aero-SMP/gate/commit/24644571eb4d1460175b2ae6bbb5d2933a99c9a7))
+* **ci:** run gohawk on a pinned Go 1.27 toolchain and guard pinned tool toolchains ([#1145](https://github.com/Aero-SMP/gate/issues/1145)) ([3b43a98](https://github.com/Aero-SMP/gate/commit/3b43a98e04e46b241907a89a51b419d3911710f2))
+* **connect:** back off watch 401s with recoverable cold probes ([#976](https://github.com/Aero-SMP/gate/issues/976)) ([3b877c1](https://github.com/Aero-SMP/gate/commit/3b877c17e4bcbe0c59e008731135d3439735942d))
+* **connect:** enable zero-config managed Bedrock identity handover ([#1231](https://github.com/Aero-SMP/gate/issues/1231)) ([653c83e](https://github.com/Aero-SMP/gate/commit/653c83e9799b24c6862958d14a55ccf397c05f53))
+* **deps:** refresh the vulnerable dependency set (grpc 1.84.0, x/net 0.59.0, x/image 0.46.0, otel exporters 1.46.0, docs/example lockfiles) ([#1144](https://github.com/Aero-SMP/gate/issues/1144)) ([b5d23f0](https://github.com/Aero-SMP/gate/commit/b5d23f0b298e4bf626e6c13995b3af9c6c1ca4d7))
+* **deps:** update dependency build.buf.gen:minekube_gate_grpc_java to v1.83.1.1.20241118150055.50fffb007499 ([#1001](https://github.com/Aero-SMP/gate/issues/1001)) ([62ce7c5](https://github.com/Aero-SMP/gate/commit/62ce7c5b40b23f324c266354283ac3eced63a1ea))
+* **deps:** update dependency build.buf.gen:minekube_gate_grpc_java to v1.84.0.2.20241118150055.50fffb007499 ([#1052](https://github.com/Aero-SMP/gate/issues/1052)) ([f14ceae](https://github.com/Aero-SMP/gate/commit/f14ceae747d992fa5aeb3aa15b17a8040b4b1ea6))
+* **deps:** update dependency build.buf.gen:minekube_gate_grpc_java to v1.84.1.1.20241118150055.50fffb007499 ([#1234](https://github.com/Aero-SMP/gate/issues/1234)) ([dd5d74a](https://github.com/Aero-SMP/gate/commit/dd5d74a67e066c2e19190b173ed2a875179d55cd))
+* **deps:** update dependency build.buf.gen:minekube_gate_grpc_java to v1.84.2.1.20241118150055.50fffb007499 ([#1239](https://github.com/Aero-SMP/gate/issues/1239)) ([88dd132](https://github.com/Aero-SMP/gate/commit/88dd13274aaeea369b3665b790f555f10038ee4a))
+* **deps:** update dependency build.buf.gen:minekube_gate_grpc_java to v1.85.1.1.20241118150055.50fffb007499 ([#1321](https://github.com/Aero-SMP/gate/issues/1321)) ([b3f9fd8](https://github.com/Aero-SMP/gate/commit/b3f9fd856fe687d2813018b12d2ca1869ad0067a))
+* **deps:** update dependency com.google.protobuf:protobuf-java to v4.36.0 ([#1002](https://github.com/Aero-SMP/gate/issues/1002)) ([3583c11](https://github.com/Aero-SMP/gate/commit/3583c1134da4ef287bd44968212098e35c58b7ea))
+* **deps:** update dependency com.google.protobuf:protobuf-java to v4.36.1 ([#1032](https://github.com/Aero-SMP/gate/issues/1032)) ([156ff90](https://github.com/Aero-SMP/gate/commit/156ff9026eda4c1c1d2e197ef0418137595f37e8))
+* **deps:** update dependency com.google.protobuf:protobuf-java to v4.36.2 ([#1135](https://github.com/Aero-SMP/gate/issues/1135)) ([8cd6a87](https://github.com/Aero-SMP/gate/commit/8cd6a877bb8676e11fbc021c92932402f8b67920))
+* **deps:** Update geyserlite to v0.5.26 ([#990](https://github.com/Aero-SMP/gate/issues/990)) ([078355b](https://github.com/Aero-SMP/gate/commit/078355be658d094de4ce2547eeb4058c0fb92e0e))
+* **deps:** update geyserlite to v0.5.27 ([#1101](https://github.com/Aero-SMP/gate/issues/1101)) ([2af824b](https://github.com/Aero-SMP/gate/commit/2af824b47394b7c7ffc03b9dc7fa4511e502cb7b))
+* **deps:** update geyserlite to v0.5.29 ([#1176](https://github.com/Aero-SMP/gate/issues/1176)) ([fe5b4e3](https://github.com/Aero-SMP/gate/commit/fe5b4e3bd84c13d9ac4366793aaf9e814c09b985))
+* **deps:** Update geyserlite to v0.5.30 ([#1181](https://github.com/Aero-SMP/gate/issues/1181)) ([667f351](https://github.com/Aero-SMP/gate/commit/667f3515193624d08c99df367ce9e42992679b6a))
+* **deps:** update geyserlite to v0.5.31 ([#1206](https://github.com/Aero-SMP/gate/issues/1206)) ([54ea897](https://github.com/Aero-SMP/gate/commit/54ea897aafbf2c411cdc93d7d8b85ec3101aa499))
+* **deps:** update geyserlite to v0.5.32 ([#1244](https://github.com/Aero-SMP/gate/issues/1244)) ([33c0f0c](https://github.com/Aero-SMP/gate/commit/33c0f0cc0a949baabb818d55559f6b883e2ec636))
+* **deps:** update geyserlite to v0.6.0 ([#1256](https://github.com/Aero-SMP/gate/issues/1256)) ([0946b7b](https://github.com/Aero-SMP/gate/commit/0946b7b6a1ff6b38576ab6ca6ab5391d4f5b997e))
+* **deps:** update geyserlite to v0.6.1 ([#1259](https://github.com/Aero-SMP/gate/issues/1259)) ([a96fa41](https://github.com/Aero-SMP/gate/commit/a96fa41deef054c4aa71fb602b40a95a20a0db6c))
+* **deps:** update geyserlite to v0.6.2 ([#1261](https://github.com/Aero-SMP/gate/issues/1261)) ([d07ade8](https://github.com/Aero-SMP/gate/commit/d07ade8b0a21e2ac900ecdbc8d43a57b9c3335e0))
+* **deps:** update geyserlite to v0.6.4 ([#1263](https://github.com/Aero-SMP/gate/issues/1263)) ([ab6bca8](https://github.com/Aero-SMP/gate/commit/ab6bca89f083d2d6191893e6c7322b1b6d6c9781))
+* **deps:** update geyserlite to v0.6.6 ([#1283](https://github.com/Aero-SMP/gate/issues/1283)) ([6926cf9](https://github.com/Aero-SMP/gate/commit/6926cf9b8ee68739b3f69d530ef116b105134e22))
+* **deps:** update geyserlite to v0.6.7 ([#1289](https://github.com/Aero-SMP/gate/issues/1289)) ([79fdef3](https://github.com/Aero-SMP/gate/commit/79fdef3089cdae964be1f8b5dcb2a15e0e7f6e17))
+* **deps:** update geyserlite to v0.7.0 ([#1291](https://github.com/Aero-SMP/gate/issues/1291)) ([2e53d23](https://github.com/Aero-SMP/gate/commit/2e53d23d438a6e1217040df1b0dc7ef5cd65410e))
+* **deps:** update geyserlite to v0.7.1 ([#1299](https://github.com/Aero-SMP/gate/issues/1299)) ([bc29a51](https://github.com/Aero-SMP/gate/commit/bc29a510225ea60bbc5ffe1fa03bcd1ad3ff2bfb))
+* **deps:** update geyserlite to v0.7.2 ([#1327](https://github.com/Aero-SMP/gate/issues/1327)) ([41ec0fb](https://github.com/Aero-SMP/gate/commit/41ec0fbddbdaded66c8e894feccdbdd064a5284e))
+* **deps:** update geyserlite to v0.7.3 ([#1334](https://github.com/Aero-SMP/gate/issues/1334)) ([c70afbd](https://github.com/Aero-SMP/gate/commit/c70afbd4b13fe4f52ccd839364c5175160027fe7))
+* **deps:** update geyserlite to v0.7.5 ([#1338](https://github.com/Aero-SMP/gate/issues/1338)) ([37800e9](https://github.com/Aero-SMP/gate/commit/37800e96b8f0bdd1e3061de5f6823a7c63827c5b))
+* **deps:** update geyserlite to v0.7.6 ([#1350](https://github.com/Aero-SMP/gate/issues/1350)) ([da65eb5](https://github.com/Aero-SMP/gate/commit/da65eb5510ee89146a255f12fffe2ca164cce6d3))
+* **deps:** update grpc-java monorepo to v1.83.1 ([#1003](https://github.com/Aero-SMP/gate/issues/1003)) ([d6fcf88](https://github.com/Aero-SMP/gate/commit/d6fcf8823522d27da7946f101f41c7a93e23a9b2))
+* **deps:** update grpc-java monorepo to v1.84.0 ([#1047](https://github.com/Aero-SMP/gate/issues/1047)) ([ca49f73](https://github.com/Aero-SMP/gate/commit/ca49f7302b62089b887c0742465531195ad1d54f))
+* **deps:** update grpc-java monorepo to v1.84.2 ([#1236](https://github.com/Aero-SMP/gate/issues/1236)) ([34c418c](https://github.com/Aero-SMP/gate/commit/34c418c8d94d0d0548e97271bb1d89c62e68bd18))
+* **deps:** update grpc-java monorepo to v1.85.1 ([#1323](https://github.com/Aero-SMP/gate/issues/1323)) ([23f12b7](https://github.com/Aero-SMP/gate/commit/23f12b7f2a39dfe847acfb335c3778f998d55ab5))
+* **deps:** update module buf.build/gen/go/minekube/gate/connectrpc/go to v1.21.0-20250516132630-2a0c7768e191.1 ([#1089](https://github.com/Aero-SMP/gate/issues/1089)) ([8e200bb](https://github.com/Aero-SMP/gate/commit/8e200bba268a3c96c30af8abd8fd810193733755))
+* **deps:** update module buf.build/gen/go/minekube/gate/protocolbuffers/go to v1.36.12-20250516132630-2a0c7768e191.2 ([#1059](https://github.com/Aero-SMP/gate/issues/1059)) ([53fbbc8](https://github.com/Aero-SMP/gate/commit/53fbbc8fba980d0f772a99425e8fdb007923be7f))
+* **deps:** update module connectrpc.com/connect to v1.21.0 ([#1090](https://github.com/Aero-SMP/gate/issues/1090)) ([26b3280](https://github.com/Aero-SMP/gate/commit/26b3280d0cccaa7f1b4d06852910655570654cb3))
+* **deps:** update module connectrpc.com/connect to v1.21.1 ([#1308](https://github.com/Aero-SMP/gate/issues/1308)) ([ee58aea](https://github.com/Aero-SMP/gate/commit/ee58aeacb3660fa5dd592284db4dac92f9a1cb5b))
+* **deps:** update module connectrpc.com/otelconnect to v0.10.0 ([#1187](https://github.com/Aero-SMP/gate/issues/1187)) ([23cc482](https://github.com/Aero-SMP/gate/commit/23cc4820a23786a02470f88d7a8d69019213e811))
+* **deps:** update module connectrpc.com/otelconnect to v0.12.0 ([#1241](https://github.com/Aero-SMP/gate/issues/1241)) ([785eab2](https://github.com/Aero-SMP/gate/commit/785eab22c4e17a9a3603fd214524bbcd42911962))
+* **deps:** update module github.com/fsnotify/fsnotify to v1.10.1 ([#1004](https://github.com/Aero-SMP/gate/issues/1004)) ([6e493ef](https://github.com/Aero-SMP/gate/commit/6e493ef3a20ad58480f8772cb03f8e62e9e08e69))
+* **deps:** update module github.com/gammazero/deque to v1.2.2 ([#1309](https://github.com/Aero-SMP/gate/issues/1309)) ([b7e3621](https://github.com/Aero-SMP/gate/commit/b7e3621c21d4fb7b4a3edd212c7852d363b3fa41))
+* **deps:** update module github.com/go-faker/faker/v4 to v4.11.0 ([#1005](https://github.com/Aero-SMP/gate/issues/1005)) ([c24102b](https://github.com/Aero-SMP/gate/commit/c24102b7035d68f055eb82a6c916a10b79ee4b87))
+* **deps:** update module github.com/go-faker/faker/v4 to v4.12.0 ([#1109](https://github.com/Aero-SMP/gate/issues/1109)) ([456cfcc](https://github.com/Aero-SMP/gate/commit/456cfcc7f6cd5a8e8f61cc12aeb2a67f24496b6d))
+* **deps:** update module github.com/go-logr/logr to v1.4.4 ([#992](https://github.com/Aero-SMP/gate/issues/992)) ([870727d](https://github.com/Aero-SMP/gate/commit/870727da2e8794686db2322000acb02e198351a4))
+* **deps:** update module github.com/gookit/color to v1.6.3 ([#1311](https://github.com/Aero-SMP/gate/issues/1311)) ([fc5bc22](https://github.com/Aero-SMP/gate/commit/fc5bc228798750240e2df5deddfc72b954d96077))
+* **deps:** update module github.com/pires/go-proxyproto to v0.15.0 ([#907](https://github.com/Aero-SMP/gate/issues/907)) ([f2479d9](https://github.com/Aero-SMP/gate/commit/f2479d9ff582ec5cb8d1e7327924d581074c9cc8))
+* **deps:** update module github.com/pires/go-proxyproto to v0.16.0 ([#1329](https://github.com/Aero-SMP/gate/issues/1329)) ([f5c4768](https://github.com/Aero-SMP/gate/commit/f5c4768a74cc5cf940e68993e2b1d1804bed5f95))
+* **deps:** update module github.com/prometheus/client_golang to v1.24.1 ([#1049](https://github.com/Aero-SMP/gate/issues/1049)) ([1e7152f](https://github.com/Aero-SMP/gate/commit/1e7152f366fe9423d01b1b2a6f8190686211237b))
+* **deps:** update module github.com/prometheus/client_golang to v1.25.0 ([#1245](https://github.com/Aero-SMP/gate/issues/1245)) ([bbc0953](https://github.com/Aero-SMP/gate/commit/bbc095358994c5f34bd3cb24d29884bd439586c2))
+* **deps:** update module github.com/prometheus/client_model to v0.6.3 ([#1054](https://github.com/Aero-SMP/gate/issues/1054)) ([958cc29](https://github.com/Aero-SMP/gate/commit/958cc29a51aaa2d71f50113b1c88cd7c02cb3764))
+* **deps:** update module go.minekube.com/vialite to v0.3.1 ([#1149](https://github.com/Aero-SMP/gate/issues/1149)) ([b64b716](https://github.com/Aero-SMP/gate/commit/b64b71616a87f7b8fa87d72f63189c91f0640394))
+* **deps:** update module go.minekube.com/vialite to v0.3.10 ([#1276](https://github.com/Aero-SMP/gate/issues/1276)) ([f51557a](https://github.com/Aero-SMP/gate/commit/f51557a7275a5d4a747be3a5fec872cffd42ae7e))
+* **deps:** update module go.minekube.com/vialite to v0.3.11 ([#1313](https://github.com/Aero-SMP/gate/issues/1313)) ([3ff38a5](https://github.com/Aero-SMP/gate/commit/3ff38a5089373e4e1606454e7c9be33d42891ca2))
+* **deps:** update module go.minekube.com/vialite to v0.3.6 ([#1184](https://github.com/Aero-SMP/gate/issues/1184)) ([ac3a551](https://github.com/Aero-SMP/gate/commit/ac3a551152db477573aa4e2ac031796d10306fde))
+* **deps:** update module go.minekube.com/vialite to v0.3.8 ([#1228](https://github.com/Aero-SMP/gate/issues/1228)) ([ffb5c85](https://github.com/Aero-SMP/gate/commit/ffb5c85e0376773c73ed6ebb7ae0c4dae577dec9))
+* **deps:** update module go.opentelemetry.io/contrib/instrumentation/net/http/otelhttp to v0.71.0 ([#1008](https://github.com/Aero-SMP/gate/issues/1008)) ([a1d71da](https://github.com/Aero-SMP/gate/commit/a1d71daf30d5e8c95951d775319a18ebfbd1c4c5))
+* **deps:** update module go.opentelemetry.io/contrib/instrumentation/net/http/otelhttp to v0.72.0 ([#1248](https://github.com/Aero-SMP/gate/issues/1248)) ([e82d284](https://github.com/Aero-SMP/gate/commit/e82d28485eeb4b8f223259dd4968e108b80422ae))
+* **deps:** update module go.uber.org/atomic to v1.12.0 ([#1138](https://github.com/Aero-SMP/gate/issues/1138)) ([c20bc6d](https://github.com/Aero-SMP/gate/commit/c20bc6d5b7bbb472c77bc1655e4cde02fb70a47c))
+* **deps:** update module golang.org/x/sync to v0.23.0 ([#1009](https://github.com/Aero-SMP/gate/issues/1009)) ([7f44c40](https://github.com/Aero-SMP/gate/commit/7f44c40c4d0ed83b803acb6105ad5bc7f482cdee))
+* **deps:** update module golang.org/x/sync to v0.24.0 ([#1250](https://github.com/Aero-SMP/gate/issues/1250)) ([e3ecafa](https://github.com/Aero-SMP/gate/commit/e3ecafa28ce08eadea271b19d86ddbaf5d715211))
+* **deps:** update module golang.org/x/text to v0.41.0 ([#1013](https://github.com/Aero-SMP/gate/issues/1013)) ([c8bf2b6](https://github.com/Aero-SMP/gate/commit/c8bf2b6c654a41edbe9a28d058fe42ae81c79de6))
+* **deps:** update module golang.org/x/text to v0.42.0 ([#1094](https://github.com/Aero-SMP/gate/issues/1094)) ([9683664](https://github.com/Aero-SMP/gate/commit/96836649053ad0edd688c4999bd6f8916b072556))
+* **deps:** update module golang.org/x/text to v0.43.0 ([#1252](https://github.com/Aero-SMP/gate/issues/1252)) ([ee0c404](https://github.com/Aero-SMP/gate/commit/ee0c4044d5f41c148be9f88429ded3454338e00f))
+* **deps:** update module golang.org/x/time to v0.15.0 ([#1010](https://github.com/Aero-SMP/gate/issues/1010)) ([a8e2677](https://github.com/Aero-SMP/gate/commit/a8e26774b9e47de69e84254422d16da37da227bf))
+* **deps:** update module golang.org/x/time to v0.16.0 ([#1095](https://github.com/Aero-SMP/gate/issues/1095)) ([a5c205e](https://github.com/Aero-SMP/gate/commit/a5c205e09d355dcf4b58ece2f3d1e03870a4de3d))
+* **deps:** update module google.golang.org/grpc to v1.85.0 ([#1331](https://github.com/Aero-SMP/gate/issues/1331)) ([c58ad63](https://github.com/Aero-SMP/gate/commit/c58ad635635e65d6650e66e330c60c070f42c42d))
+* **deps:** update module google.golang.org/protobuf to v1.36.12 ([#993](https://github.com/Aero-SMP/gate/issues/993)) ([9a8f9cf](https://github.com/Aero-SMP/gate/commit/9a8f9cff31c9932ad4e3c487c08ddaae2e6c8a23))
+* **deps:** update vialite to v0.3.12 ([#1348](https://github.com/Aero-SMP/gate/issues/1348)) ([0916ae6](https://github.com/Aero-SMP/gate/commit/0916ae662c26b1b1137f429f9c12ad08541ef51e))
+* **deps:** update vialite to v0.3.7 ([#1192](https://github.com/Aero-SMP/gate/issues/1192)) ([4151a9b](https://github.com/Aero-SMP/gate/commit/4151a9b3bee2f7a5ac7c7ac15119a61dc88c8cbc))
+* **docs:** defer browser-only initialization until mount ([5439dd5](https://github.com/Aero-SMP/gate/commit/5439dd52fb6cc9a194abeb62f8c65b5e37f4df23))
+* **docs:** defer browser-only initialization until mount ([7c46a63](https://github.com/Aero-SMP/gate/commit/7c46a63eaa25d72c122cd23a8177a59932f4fed9))
+* **gate:** do not start a Connect runtime after Gate was asked to stop ([#1199](https://github.com/Aero-SMP/gate/issues/1199)) ([fb95a13](https://github.com/Aero-SMP/gate/commit/fb95a137d6879abd8164469fc32988d52180b651))
+* **gate:** print the goroutine dump command on the SIGQUIT shutdown line ([#1210](https://github.com/Aero-SMP/gate/issues/1210)) ([eafaa5d](https://github.com/Aero-SMP/gate/commit/eafaa5dcccc5c5d28af13c51d24794d1846d6d2c))
+* **gate:** read config content with delete sharing so a Windows editor's save is not refused ([#1215](https://github.com/Aero-SMP/gate/issues/1215)) ([25a1c6f](https://github.com/Aero-SMP/gate/commit/25a1c6febb663a221d6383abbf1dc38cf1b4f48c))
+* **gate:** read the discovered config file with delete sharing too ([#1218](https://github.com/Aero-SMP/gate/issues/1218)) ([0322ec1](https://github.com/Aero-SMP/gate/commit/0322ec107698cdd763a564692e2a645df985b090))
+* **gate:** run Gate's event manager on a race-free wrapper ([#1201](https://github.com/Aero-SMP/gate/issues/1201)) ([ea61218](https://github.com/Aero-SMP/gate/commit/ea6121888ab872780d8445ba46a5441e6a262579))
+* **gate:** stop and join the Connect runtime on shutdown and reload ([#1196](https://github.com/Aero-SMP/gate/issues/1196)) ([985ed44](https://github.com/Aero-SMP/gate/commit/985ed447dcede63e26ebca6bdef9c7040f4a134a))
+* **gate:** un-scale the connection deadlines, split writeTimeout, and name deadline closes ([#1342](https://github.com/Aero-SMP/gate/issues/1342)) ([c4314b3](https://github.com/Aero-SMP/gate/commit/c4314b3ca4015fb713f448f3d0b655ffb83c94a2))
+* **geyser:** honor an optional PROXY protocol header on the Geyser listener ([#1278](https://github.com/Aero-SMP/gate/issues/1278)) ([3249670](https://github.com/Aero-SMP/gate/commit/3249670a519369d3c787dd7c5c95a8a4bc3f410f))
+* **java:** block unsafe offline usernames ([#1041](https://github.com/Aero-SMP/gate/issues/1041)) ([5cbb170](https://github.com/Aero-SMP/gate/commit/5cbb170a590c9507203d683ce32783d662736ed4))
+* **java:** make the login RSA key size configurable (auth.privateKeyBits) and lift the packet bounds that pinned it to 1024 bits ([#1162](https://github.com/Aero-SMP/gate/issues/1162)) ([439925e](https://github.com/Aero-SMP/gate/commit/439925eecf3195c095ed66e4f2682f495063dc0f))
+* **java:** read the handshake port as an unsigned 16-bit value ([#1160](https://github.com/Aero-SMP/gate/issues/1160)) ([e6cdb95](https://github.com/Aero-SMP/gate/commit/e6cdb95fef1253bf16661d536127ffa0f81d863d))
+* **lite:** route Minecraft 26.4 hosts that carry query properties ([#1399](https://github.com/Aero-SMP/gate/issues/1399)) ([73a2fa2](https://github.com/Aero-SMP/gate/commit/73a2fa2c13dabb6a714f08aa16adca903f63bcb1))
+* name a dead ViaLite runtime and a backend that never answers ([#1194](https://github.com/Aero-SMP/gate/issues/1194)) ([1f07cf8](https://github.com/Aero-SMP/gate/commit/1f07cf848c010d93a3b1272508aa09c3a054a24a))
+* **nbt:** encode NBT strings as Java modified UTF-8 (emoji MOTD kills the join) ([#1264](https://github.com/Aero-SMP/gate/issues/1264)) ([fbcda2b](https://github.com/Aero-SMP/gate/commit/fbcda2b345fda90b8c28ba0d128e5ff7ce9f6f92))
+* **netmc:** bound the farewell write so a stuck client cannot hold the close ([5798ed8](https://github.com/Aero-SMP/gate/commit/5798ed85d3c5b87c03ff14e1bd2081561d28db0a))
+* **netmc:** name the packet that closes a backend connection ([#1221](https://github.com/Aero-SMP/gate/issues/1221)) ([0a3f8e7](https://github.com/Aero-SMP/gate/commit/0a3f8e7ab87d4a1adb8246f5b3919b94f4498689))
+* **netutil:** reject an out-of-range port instead of wrapping it into a uint16 ([#1168](https://github.com/Aero-SMP/gate/issues/1168)) ([63608cd](https://github.com/Aero-SMP/gate/commit/63608cd85e08630b06fd2f044869f30ca8f522ed))
+* **network:** forward an undecodable backend command tree instead of closing the session ([354190f](https://github.com/Aero-SMP/gate/commit/354190f780aaa33ed404454a8890e4d62ababdb5))
+* **network:** forward an undecodable backend command tree instead of closing the session ([354190f](https://github.com/Aero-SMP/gate/commit/354190f780aaa33ed404454a8890e4d62ababdb5))
+* **network:** forward an undecodable backend command tree instead of closing the session ([cb6c9c1](https://github.com/Aero-SMP/gate/commit/cb6c9c1857ab0211c1522ff9851fab21ed118412))
+* **ping:** keep unmodeled status members (forgeData/neoforgeData) when re-encoding a ping ([9f7aef8](https://github.com/Aero-SMP/gate/commit/9f7aef8f25fa8db0091d4c175ccc23d1759d959c))
+* **ping:** keep unmodeled status members when re-encoding a ping ([bf8d7fb](https://github.com/Aero-SMP/gate/commit/bf8d7fbbaeb53d61cda1639051a958371cd06199))
+* **proxy:** block reserved names for unauthenticated offline identities ([#1116](https://github.com/Aero-SMP/gate/issues/1116)) ([8532ded](https://github.com/Aero-SMP/gate/commit/8532dedd3d679788f277772ce12c28554b0f151d)), closes [#1113](https://github.com/Aero-SMP/gate/issues/1113)
+* **proxy:** coalesce forwarded backend packets into one socket write per burst ([#1398](https://github.com/Aero-SMP/gate/issues/1398)) ([008dde8](https://github.com/Aero-SMP/gate/commit/008dde81ff38a1465b3569fcd6dadcab45116101))
+* **proxy:** deliver a CONFIG-phase backend disconnect and release the player ([#1337](https://github.com/Aero-SMP/gate/issues/1337)) ([baceab6](https://github.com/Aero-SMP/gate/commit/baceab6f66b51226cfd8e57017a50b4e38d6dd13))
+* **proxy:** do not refuse a reconnect while the previous login is unreaped ([814cc02](https://github.com/Aero-SMP/gate/commit/814cc02e795f753a5f198633cd8a5e3f6e7a2b92))
+* **proxy:** do not refuse a reconnect while the previous login is unreaped ([67dbc52](https://github.com/Aero-SMP/gate/commit/67dbc5283aee6e81494f66246e22fdab386142e0))
+* **proxy:** do not refuse a reconnect while the previous login is unreaped ([#1268](https://github.com/Aero-SMP/gate/issues/1268)) ([814cc02](https://github.com/Aero-SMP/gate/commit/814cc02e795f753a5f198633cd8a5e3f6e7a2b92))
+* **proxy:** forward uncased config packets to the in-flight backend ([#1305](https://github.com/Aero-SMP/gate/issues/1305)) ([eee3cfc](https://github.com/Aero-SMP/gate/commit/eee3cfc7485f9fb3477b86859f0c1da2258ea591))
+* **proxy:** keep accepted-connection wrappers transparent to interface probing ([#1111](https://github.com/Aero-SMP/gate/issues/1111)) ([c0bd031](https://github.com/Aero-SMP/gate/commit/c0bd03134edf73503e0c7e240e30962b336d2edb)), closes [#1081](https://github.com/Aero-SMP/gate/issues/1081)
+* **proxy:** keep and replay the client's config KnownPacks reply ([#1270](https://github.com/Aero-SMP/gate/issues/1270)) ([0a4ef61](https://github.com/Aero-SMP/gate/commit/0a4ef6104ee655180deb31fa6fa38294e5d3afa6))
+* **proxy:** log rate-limited logins and send the kick reason ([#1295](https://github.com/Aero-SMP/gate/issues/1295)) ([1443571](https://github.com/Aero-SMP/gate/commit/14435718b92531f205a237e6f73cbc12e400617b))
+* **proxy:** release a registration whose move outlived its budget ([b4aee30](https://github.com/Aero-SMP/gate/commit/b4aee308bd30922b8896583e80f3207134f08f1a))
+* **proxy:** release registrations a stuck farewell write or a parked move keeps alive ([4ed1db1](https://github.com/Aero-SMP/gate/commit/4ed1db107942bf9f51a4583353bae93b286d720c))
+* **proxy:** report the budget close through the player connection ([6304c61](https://github.com/Aero-SMP/gate/commit/6304c6172f731fe2fbc78fe30e8e6ae4fbad5a2c))
+* **proxy:** supersede a session that is already being kicked instead of refusing the reconnect ([#1383](https://github.com/Aero-SMP/gate/issues/1383)) ([a048d09](https://github.com/Aero-SMP/gate/commit/a048d09fc2d7d675525a7eddd96cc14de34fd67b))
+* **release:** don't let a merged commit's apostrophe stall the release-please auto-merge step ([#1203](https://github.com/Aero-SMP/gate/issues/1203)) ([6ed064e](https://github.com/Aero-SMP/gate/commit/6ed064e7b596def82d7e875a67ba42ce9e82422b))
+* **release:** publish binaries and images without waiting on a macOS runner ([#1405](https://github.com/Aero-SMP/gate/issues/1405)) ([2012dc0](https://github.com/Aero-SMP/gate/commit/2012dc0fdcf1586105d182cf7c6837714fefb823))
+* **release:** retry only the registry read-after-write race when publishing images, and verify the tags ([#1369](https://github.com/Aero-SMP/gate/issues/1369)) ([c4ef299](https://github.com/Aero-SMP/gate/commit/c4ef2990922fd80f8b403da241453af83cde62c6))
+* **serverdata:** encode the ping MOTD for the player's protocol ([#1266](https://github.com/Aero-SMP/gate/issues/1266)) ([f680a2a](https://github.com/Aero-SMP/gate/commit/f680a2ab4dc8b4904daccfb1ba87954657819474))
+* **via:** document runtime resolution + log the resolved ViaLite runtime ([#1179](https://github.com/Aero-SMP/gate/issues/1179)) ([04466a4](https://github.com/Aero-SMP/gate/commit/04466a48c362ee43f6c73dc84ba34f9e98c028a1))
+* **vialite:** allocate the per-join bridge from one non-ephemeral loopback allocator ([#1272](https://github.com/Aero-SMP/gate/issues/1272)) ([57051b9](https://github.com/Aero-SMP/gate/commit/57051b9c68ea2dce4d41d07b898eb1a5ca9e5814))
+* **vialite:** bound and name a dynamic backend the translation bridge cannot reach ([#1205](https://github.com/Aero-SMP/gate/issues/1205)) ([8518bd6](https://github.com/Aero-SMP/gate/commit/8518bd6b9814dc7f9f7c2e6a632ea68a97c652a7))
+* **vialite:** hand the runtime Gate's loopback allocator for dynamic backend addresses ([#1274](https://github.com/Aero-SMP/gate/issues/1274)) ([86c25df](https://github.com/Aero-SMP/gate/commit/86c25df2c11da1551d3e69211cab63280d744cb7))
+
+## [0.83.4](https://github.com/minekube/gate/compare/v0.83.3...v0.83.4) (2026-11-30)
+
+
+### Bug Fixes
+
+* **release:** publish binaries and images without waiting on a macOS runner ([#1405](https://github.com/minekube/gate/issues/1405)) ([2012dc0](https://github.com/minekube/gate/commit/2012dc0fdcf1586105d182cf7c6837714fefb823))
+
+## [0.83.3](https://github.com/minekube/gate/compare/v0.83.2...v0.83.3) (2026-11-30)
+
+
+### Bug Fixes
+
+* **proxy:** coalesce forwarded backend packets into one socket write per burst ([#1398](https://github.com/minekube/gate/issues/1398)) ([008dde8](https://github.com/minekube/gate/commit/008dde81ff38a1465b3569fcd6dadcab45116101))
+
+## [0.83.2](https://github.com/minekube/gate/compare/v0.83.1...v0.83.2) (2026-11-30)
+
+
+### Bug Fixes
+
+* **lite:** route Minecraft 26.4 hosts that carry query properties ([#1399](https://github.com/minekube/gate/issues/1399)) ([73a2fa2](https://github.com/minekube/gate/commit/73a2fa2c13dabb6a714f08aa16adca903f63bcb1))
+
+## [0.83.1](https://github.com/minekube/gate/compare/v0.83.0...v0.83.1) (2026-11-30)
+
+
+### Bug Fixes
+
+* **bedrock:** close the Geyser update temp file before replacing the JAR ([#1396](https://github.com/minekube/gate/issues/1396)) ([02ab7a6](https://github.com/minekube/gate/commit/02ab7a600d3dcbd0d1f645986fd32bf25e85eac5))
+
+## [0.83.0](https://github.com/minekube/gate/compare/v0.82.3...v0.83.0) (2026-11-29)
+
+
+### Features
+
+* **bedrock:** opt-in backend identity a backend Floodgate can resolve ([5fc466a](https://github.com/minekube/gate/commit/5fc466a0cb8445023c6796f70606ee6da2821991))
+* **bedrock:** opt-in backend identity a backend Floodgate can resolve ([fd41aaa](https://github.com/minekube/gate/commit/fd41aaae9817f444a88835bd2589c7053b12ffde)), closes [#1389](https://github.com/minekube/gate/issues/1389)
+* **bedrock:** opt-in backend identity a backend Floodgate can resolve ([#1391](https://github.com/minekube/gate/issues/1391)) ([5fc466a](https://github.com/minekube/gate/commit/5fc466a0cb8445023c6796f70606ee6da2821991))
+
+## [0.82.3](https://github.com/minekube/gate/compare/v0.82.2...v0.82.3) (2026-11-22)
+
+
+### Bug Fixes
+
+* **bedrock:** warn when a dot usernameFormat will be rewritten to an underscore ([#1384](https://github.com/minekube/gate/issues/1384)) ([73351d0](https://github.com/minekube/gate/commit/73351d02ba0b7e986a3f60b69d2eaf429fc7f5c5))
+
+## [0.82.2](https://github.com/minekube/gate/compare/v0.82.1...v0.82.2) (2026-11-22)
+
+
+### Bug Fixes
+
+* **netmc:** bound the farewell write so a stuck client cannot hold the close ([5798ed8](https://github.com/minekube/gate/commit/5798ed85d3c5b87c03ff14e1bd2081561d28db0a))
+* **proxy:** release a registration whose move outlived its budget ([b4aee30](https://github.com/minekube/gate/commit/b4aee308bd30922b8896583e80f3207134f08f1a))
+* **proxy:** release registrations a stuck farewell write or a parked move keeps alive ([4ed1db1](https://github.com/minekube/gate/commit/4ed1db107942bf9f51a4583353bae93b286d720c))
+* **proxy:** report the budget close through the player connection ([6304c61](https://github.com/minekube/gate/commit/6304c6172f731fe2fbc78fe30e8e6ae4fbad5a2c))
+
+## [0.82.1](https://github.com/minekube/gate/compare/v0.82.0...v0.82.1) (2026-11-22)
+
+
+### Bug Fixes
+
+* **proxy:** supersede a session that is already being kicked instead of refusing the reconnect ([#1383](https://github.com/minekube/gate/issues/1383)) ([a048d09](https://github.com/minekube/gate/commit/a048d09fc2d7d675525a7eddd96cc14de34fd67b))
+
+## [0.82.0](https://github.com/minekube/gate/compare/v0.81.1...v0.82.0) (2026-11-18)
+
+
+### Features
+
+* make the backend server brand suffix configurable and overridable per session ([#1381](https://github.com/minekube/gate/issues/1381)) ([e7fe3df](https://github.com/minekube/gate/commit/e7fe3df14f68469434d80df95000ca0f195b6e7c))
+
+## [0.81.1](https://github.com/minekube/gate/compare/v0.81.0...v0.81.1) (2026-11-14)
+
+
+### Bug Fixes
+
+* **bedrock:** withhold Floodgate plugin messages without backendFloodgate ([#1379](https://github.com/minekube/gate/issues/1379)) ([d84488a](https://github.com/minekube/gate/commit/d84488a0e56da95f942b6e35cf661c3bfb5cb1f3))
+
+## [0.81.0](https://github.com/minekube/gate/compare/v0.80.4...v0.81.0) (2026-11-14)
+
+
+### Features
+
+* **bedrock:** make the backendFloodgate link-promotion decision visible per join ([#1376](https://github.com/minekube/gate/issues/1376)) ([0bb23a6](https://github.com/minekube/gate/commit/0bb23a62a4b0ae9e2f834dd4ba7187e9b2f4fe81))
+
+## [0.80.4](https://github.com/minekube/gate/compare/v0.80.3...v0.80.4) (2026-11-14)
+
+
+### Bug Fixes
+
+* **bedrock:** withhold Floodgate plugin messages a backend Floodgate would kick on ([f6159f4](https://github.com/minekube/gate/commit/f6159f4947f02b5627a2e84b9c85def5eb96e097))
+
+## [0.80.3](https://github.com/minekube/gate/compare/v0.80.2...v0.80.3) (2026-11-13)
+
+
+### Bug Fixes
+
+* **release:** retry only the registry read-after-write race when publishing images, and verify the tags ([#1369](https://github.com/minekube/gate/issues/1369)) ([c4ef299](https://github.com/minekube/gate/commit/c4ef2990922fd80f8b403da241453af83cde62c6))
+
+## [0.80.2](https://github.com/minekube/gate/compare/v0.80.1...v0.80.2) (2026-11-13)
+
+
+### Bug Fixes
+
+* **gate:** un-scale the connection deadlines, split writeTimeout, and name deadline closes ([#1342](https://github.com/minekube/gate/issues/1342)) ([c4314b3](https://github.com/minekube/gate/commit/c4314b3ca4015fb713f448f3d0b655ffb83c94a2))
+
+## [0.80.1](https://github.com/minekube/gate/compare/v0.80.0...v0.80.1) (2026-11-13)
+
+
+### Bug Fixes
+
+* **proxy:** deliver a CONFIG-phase backend disconnect and release the player ([#1337](https://github.com/minekube/gate/issues/1337)) ([baceab6](https://github.com/minekube/gate/commit/baceab6f66b51226cfd8e57017a50b4e38d6dd13))
+
+## [0.80.0](https://github.com/minekube/gate/compare/v0.79.1...v0.80.0) (2026-11-13)
+
+
+### Features
+
+* **netmc:** expose bounded terminal I/O diagnostics ([#1156](https://github.com/minekube/gate/issues/1156)) ([1878ee8](https://github.com/minekube/gate/commit/1878ee895b59111be05c7542f29f3f12192a8d3a))
+
+## [0.79.1](https://github.com/minekube/gate/compare/v0.79.0...v0.79.1) (2026-11-13)
+
+
+### Bug Fixes
+
+* **geyser:** honor an optional PROXY protocol header on the Geyser listener ([#1278](https://github.com/minekube/gate/issues/1278)) ([3249670](https://github.com/minekube/gate/commit/3249670a519369d3c787dd7c5c95a8a4bc3f410f))
+* **proxy:** log rate-limited logins and send the kick reason ([#1295](https://github.com/minekube/gate/issues/1295)) ([1443571](https://github.com/minekube/gate/commit/14435718b92531f205a237e6f73cbc12e400617b))
+
+## [0.79.0](https://github.com/minekube/gate/compare/v0.78.0...v0.79.0) (2026-11-13)
+
+
+### Features
+
+* **gate:** generate a config file on first start behind --init-config ([#1339](https://github.com/minekube/gate/issues/1339)) ([ab04761](https://github.com/minekube/gate/commit/ab04761e8a06049b96cc30f7a375486081d217f8))
+
+## [0.78.0](https://github.com/minekube/gate/compare/v0.77.1...v0.78.0) (2026-11-11)
+
+
+### Features
+
+* **config:** make the builtin-command permission refusal message configurable ([#1358](https://github.com/minekube/gate/issues/1358)) ([1e0cc32](https://github.com/minekube/gate/commit/1e0cc32db70cbeda41ad5f717f9be7811140235f))
+
+## [0.77.1](https://github.com/minekube/gate/compare/v0.77.0...v0.77.1) (2026-11-11)
+
+
+### Bug Fixes
+
+* **ping:** keep unmodeled status members (forgeData/neoforgeData) when re-encoding a ping ([9f7aef8](https://github.com/minekube/gate/commit/9f7aef8f25fa8db0091d4c175ccc23d1759d959c))
+* **ping:** keep unmodeled status members when re-encoding a ping ([bf8d7fb](https://github.com/minekube/gate/commit/bf8d7fbbaeb53d61cda1639051a958371cd06199))
+
+## [0.77.0](https://github.com/minekube/gate/compare/v0.76.3...v0.77.0) (2026-11-09)
+
+
+### Features
+
+* **config:** allow overriding the advertised version name ([de49230](https://github.com/minekube/gate/commit/de49230080ddf2905f24613a6d367379e190fb5a))
+* **config:** allow overriding the advertised version name ([4509cc0](https://github.com/minekube/gate/commit/4509cc07dff2f5ebd3dbcff1396fcf0253a9e2d3))
+
+## [0.76.3](https://github.com/minekube/gate/compare/v0.76.2...v0.76.3) (2026-11-07)
+
+
+### Bug Fixes
+
+* **network:** forward an undecodable backend command tree instead of closing the session ([354190f](https://github.com/minekube/gate/commit/354190f780aaa33ed404454a8890e4d62ababdb5))
+* **network:** forward an undecodable backend command tree instead of closing the session ([354190f](https://github.com/minekube/gate/commit/354190f780aaa33ed404454a8890e4d62ababdb5))
+* **network:** forward an undecodable backend command tree instead of closing the session ([cb6c9c1](https://github.com/minekube/gate/commit/cb6c9c1857ab0211c1522ff9851fab21ed118412))
+
+## [0.76.2](https://github.com/minekube/gate/compare/v0.76.1...v0.76.2) (2026-11-04)
+
+
+### Bug Fixes
+
+* **deps:** update geyserlite to v0.7.6 ([#1350](https://github.com/minekube/gate/issues/1350)) ([da65eb5](https://github.com/minekube/gate/commit/da65eb5510ee89146a255f12fffe2ca164cce6d3))
+
+## [0.76.1](https://github.com/minekube/gate/compare/v0.76.0...v0.76.1) (2026-11-04)
+
+
+### Bug Fixes
+
+* **deps:** update vialite to v0.3.12 ([#1348](https://github.com/minekube/gate/issues/1348)) ([0916ae6](https://github.com/minekube/gate/commit/0916ae662c26b1b1137f429f9c12ad08541ef51e))
+
+## [0.76.0](https://github.com/minekube/gate/compare/v0.75.17...v0.76.0) (2026-11-03)
+
+
+### Features
+
+* **config:** add config.permissions to grant builtin commands per player ([#1345](https://github.com/minekube/gate/issues/1345)) ([8817fe5](https://github.com/minekube/gate/commit/8817fe526aba7ce0e67f99840f140fdb3648c0b1))
+
+## [0.75.17](https://github.com/minekube/gate/compare/v0.75.16...v0.75.17) (2026-11-01)
+
+
+### Bug Fixes
+
+* **deps:** update geyserlite to v0.7.5 ([#1338](https://github.com/minekube/gate/issues/1338)) ([37800e9](https://github.com/minekube/gate/commit/37800e96b8f0bdd1e3061de5f6823a7c63827c5b))
+
+## [0.75.16](https://github.com/minekube/gate/compare/v0.75.15...v0.75.16) (2026-10-31)
+
+
+### Bug Fixes
+
+* **deps:** update geyserlite to v0.7.3 ([#1334](https://github.com/minekube/gate/issues/1334)) ([c70afbd](https://github.com/minekube/gate/commit/c70afbd4b13fe4f52ccd839364c5175160027fe7))
+
+## [0.75.15](https://github.com/minekube/gate/compare/v0.75.14...v0.75.15) (2026-10-31)
+
+
+### Bug Fixes
+
+* **deps:** update module google.golang.org/grpc to v1.85.0 ([#1331](https://github.com/minekube/gate/issues/1331)) ([c58ad63](https://github.com/minekube/gate/commit/c58ad635635e65d6650e66e330c60c070f42c42d))
+
+## [0.75.14](https://github.com/minekube/gate/compare/v0.75.13...v0.75.14) (2026-10-30)
+
+
+### Bug Fixes
+
+* **deps:** update module github.com/pires/go-proxyproto to v0.16.0 ([#1329](https://github.com/minekube/gate/issues/1329)) ([f5c4768](https://github.com/minekube/gate/commit/f5c4768a74cc5cf940e68993e2b1d1804bed5f95))
+
+## [0.75.13](https://github.com/minekube/gate/compare/v0.75.12...v0.75.13) (2026-10-30)
+
+
+### Bug Fixes
+
+* **deps:** update geyserlite to v0.7.2 ([#1327](https://github.com/minekube/gate/issues/1327)) ([41ec0fb](https://github.com/minekube/gate/commit/41ec0fbddbdaded66c8e894feccdbdd064a5284e))
+
+## [0.75.12](https://github.com/minekube/gate/compare/v0.75.11...v0.75.12) (2026-10-30)
+
+
+### Bug Fixes
+
+* **deps:** update grpc-java monorepo to v1.85.1 ([#1323](https://github.com/minekube/gate/issues/1323)) ([23f12b7](https://github.com/minekube/gate/commit/23f12b7f2a39dfe847acfb335c3778f998d55ab5))
+
+## [0.75.11](https://github.com/minekube/gate/compare/v0.75.10...v0.75.11) (2026-10-30)
+
+
+### Bug Fixes
+
+* **deps:** update dependency build.buf.gen:minekube_gate_grpc_java to v1.85.1.1.20241118150055.50fffb007499 ([#1321](https://github.com/minekube/gate/issues/1321)) ([b3f9fd8](https://github.com/minekube/gate/commit/b3f9fd856fe687d2813018b12d2ca1869ad0067a))
+
+## [0.75.10](https://github.com/minekube/gate/compare/v0.75.9...v0.75.10) (2026-10-29)
+
+
+### Bug Fixes
+
+* **bedrock:** drain managed Geyser connection notifications ([#1318](https://github.com/minekube/gate/issues/1318)) ([2867088](https://github.com/minekube/gate/commit/2867088a9b2763360a13b4e31ddeb4741798e619))
+
+## [0.75.9](https://github.com/minekube/gate/compare/v0.75.8...v0.75.9) (2026-10-29)
+
+
+### Bug Fixes
+
+* **deps:** update module go.minekube.com/vialite to v0.3.11 ([#1313](https://github.com/minekube/gate/issues/1313)) ([3ff38a5](https://github.com/minekube/gate/commit/3ff38a5089373e4e1606454e7c9be33d42891ca2))
+
+## [0.75.8](https://github.com/minekube/gate/compare/v0.75.7...v0.75.8) (2026-10-29)
+
+
+### Bug Fixes
+
+* **deps:** update module github.com/gookit/color to v1.6.3 ([#1311](https://github.com/minekube/gate/issues/1311)) ([fc5bc22](https://github.com/minekube/gate/commit/fc5bc228798750240e2df5deddfc72b954d96077))
+
+## [0.75.7](https://github.com/minekube/gate/compare/v0.75.6...v0.75.7) (2026-10-29)
+
+
+### Bug Fixes
+
+* **deps:** update module github.com/gammazero/deque to v1.2.2 ([#1309](https://github.com/minekube/gate/issues/1309)) ([b7e3621](https://github.com/minekube/gate/commit/b7e3621c21d4fb7b4a3edd212c7852d363b3fa41))
+
+## [0.75.6](https://github.com/minekube/gate/compare/v0.75.5...v0.75.6) (2026-10-29)
+
+
+### Bug Fixes
+
+* **deps:** update module connectrpc.com/connect to v1.21.1 ([#1308](https://github.com/minekube/gate/issues/1308)) ([ee58aea](https://github.com/minekube/gate/commit/ee58aeacb3660fa5dd592284db4dac92f9a1cb5b))
+
+## [0.75.5](https://github.com/minekube/gate/compare/v0.75.4...v0.75.5) (2026-10-28)
+
+
+### Bug Fixes
+
+* **proxy:** forward uncased config packets to the in-flight backend ([#1305](https://github.com/minekube/gate/issues/1305)) ([eee3cfc](https://github.com/minekube/gate/commit/eee3cfc7485f9fb3477b86859f0c1da2258ea591))
+
+## [0.75.4](https://github.com/minekube/gate/compare/v0.75.3...v0.75.4) (2026-10-27)
+
+
+### Bug Fixes
+
+* **deps:** update geyserlite to v0.7.1 ([#1299](https://github.com/minekube/gate/issues/1299)) ([bc29a51](https://github.com/minekube/gate/commit/bc29a510225ea60bbc5ffe1fa03bcd1ad3ff2bfb))
+
+## [0.75.3](https://github.com/minekube/gate/compare/v0.75.2...v0.75.3) (2026-10-26)
+
+
+### Bug Fixes
+
+* **deps:** update geyserlite to v0.7.0 ([#1291](https://github.com/minekube/gate/issues/1291)) ([2e53d23](https://github.com/minekube/gate/commit/2e53d23d438a6e1217040df1b0dc7ef5cd65410e))
+
+## [0.75.2](https://github.com/minekube/gate/compare/v0.75.1...v0.75.2) (2026-10-26)
+
+
+### Bug Fixes
+
+* **deps:** update geyserlite to v0.6.7 ([#1289](https://github.com/minekube/gate/issues/1289)) ([79fdef3](https://github.com/minekube/gate/commit/79fdef3089cdae964be1f8b5dcb2a15e0e7f6e17))
+
+## [0.75.1](https://github.com/minekube/gate/compare/v0.75.0...v0.75.1) (2026-10-26)
+
+
+### Bug Fixes
+
+* **docs:** defer browser-only initialization until mount ([5439dd5](https://github.com/minekube/gate/commit/5439dd52fb6cc9a194abeb62f8c65b5e37f4df23))
+
+## [0.75.0](https://github.com/minekube/gate/compare/v0.74.52...v0.75.0) (2026-10-26)
+
+
+### Features
+
+* **bedrock:** allow an opt-in leading dot in usernames ([6b8ab54](https://github.com/minekube/gate/commit/6b8ab5422943d704a0fc15ece784fd8109d8d671))
+* **bedrock:** allow an opt-in leading dot in usernames ([2e99394](https://github.com/minekube/gate/commit/2e9939440c61c5c88c988d6d4b55bae47d4badef))
+
+## [0.74.52](https://github.com/minekube/gate/compare/v0.74.51...v0.74.52) (2026-10-23)
+
+
+### Bug Fixes
+
+* **deps:** update geyserlite to v0.6.6 ([#1283](https://github.com/minekube/gate/issues/1283)) ([6926cf9](https://github.com/minekube/gate/commit/6926cf9b8ee68739b3f69d530ef116b105134e22))
+
+## [0.74.51](https://github.com/minekube/gate/compare/v0.74.50...v0.74.51) (2026-10-21)
+
+
+### Bug Fixes
+
+* **deps:** update geyserlite to v0.6.4 ([#1263](https://github.com/minekube/gate/issues/1263)) ([ab6bca8](https://github.com/minekube/gate/commit/ab6bca89f083d2d6191893e6c7322b1b6d6c9781))
+
+## [0.74.50](https://github.com/minekube/gate/compare/v0.74.49...v0.74.50) (2026-10-21)
+
+
+### Bug Fixes
+
+* **deps:** update module go.minekube.com/vialite to v0.3.10 ([#1276](https://github.com/minekube/gate/issues/1276)) ([f51557a](https://github.com/minekube/gate/commit/f51557a7275a5d4a747be3a5fec872cffd42ae7e))
+
+## [0.74.49](https://github.com/minekube/gate/compare/v0.74.48...v0.74.49) (2026-10-20)
+
+
+### Bug Fixes
+
+* **vialite:** hand the runtime Gate's loopback allocator for dynamic backend addresses ([#1274](https://github.com/minekube/gate/issues/1274)) ([86c25df](https://github.com/minekube/gate/commit/86c25df2c11da1551d3e69211cab63280d744cb7))
+
+## [0.74.48](https://github.com/minekube/gate/compare/v0.74.47...v0.74.48) (2026-10-20)
+
+
+### Bug Fixes
+
+* **vialite:** allocate the per-join bridge from one non-ephemeral loopback allocator ([#1272](https://github.com/minekube/gate/issues/1272)) ([57051b9](https://github.com/minekube/gate/commit/57051b9c68ea2dce4d41d07b898eb1a5ca9e5814))
+
+## [0.74.47](https://github.com/minekube/gate/compare/v0.74.46...v0.74.47) (2026-10-20)
+
+
+### Bug Fixes
+
+* **proxy:** keep and replay the client's config KnownPacks reply ([#1270](https://github.com/minekube/gate/issues/1270)) ([0a4ef61](https://github.com/minekube/gate/commit/0a4ef6104ee655180deb31fa6fa38294e5d3afa6))
+
+## [0.74.46](https://github.com/minekube/gate/compare/v0.74.45...v0.74.46) (2026-10-18)
+
+
+### Bug Fixes
+
+* **proxy:** do not refuse a reconnect while the previous login is unreaped ([814cc02](https://github.com/minekube/gate/commit/814cc02e795f753a5f198633cd8a5e3f6e7a2b92))
+* **proxy:** do not refuse a reconnect while the previous login is unreaped ([67dbc52](https://github.com/minekube/gate/commit/67dbc5283aee6e81494f66246e22fdab386142e0))
+* **proxy:** do not refuse a reconnect while the previous login is unreaped ([#1268](https://github.com/minekube/gate/issues/1268)) ([814cc02](https://github.com/minekube/gate/commit/814cc02e795f753a5f198633cd8a5e3f6e7a2b92))
+
+## [0.74.45](https://github.com/minekube/gate/compare/v0.74.44...v0.74.45) (2026-10-18)
+
+
+### Bug Fixes
+
+* **serverdata:** encode the ping MOTD for the player's protocol ([#1266](https://github.com/minekube/gate/issues/1266)) ([f680a2a](https://github.com/minekube/gate/commit/f680a2ab4dc8b4904daccfb1ba87954657819474))
+
+## [0.74.44](https://github.com/minekube/gate/compare/v0.74.43...v0.74.44) (2026-10-18)
+
+
+### Bug Fixes
+
+* **nbt:** encode NBT strings as Java modified UTF-8 (emoji MOTD kills the join) ([#1264](https://github.com/minekube/gate/issues/1264)) ([fbcda2b](https://github.com/minekube/gate/commit/fbcda2b345fda90b8c28ba0d128e5ff7ce9f6f92))
+
+## [0.74.43](https://github.com/minekube/gate/compare/v0.74.42...v0.74.43) (2026-10-17)
+
+
+### Bug Fixes
+
+* **deps:** update geyserlite to v0.6.2 ([#1261](https://github.com/minekube/gate/issues/1261)) ([d07ade8](https://github.com/minekube/gate/commit/d07ade8b0a21e2ac900ecdbc8d43a57b9c3335e0))
+
+## [0.74.42](https://github.com/minekube/gate/compare/v0.74.41...v0.74.42) (2026-10-17)
+
+
+### Bug Fixes
+
+* **deps:** update geyserlite to v0.6.1 ([#1259](https://github.com/minekube/gate/issues/1259)) ([a96fa41](https://github.com/minekube/gate/commit/a96fa41deef054c4aa71fb602b40a95a20a0db6c))
+
+## [0.74.41](https://github.com/minekube/gate/compare/v0.74.40...v0.74.41) (2026-10-13)
+
+
+### Bug Fixes
+
+* **deps:** update geyserlite to v0.6.0 ([#1256](https://github.com/minekube/gate/issues/1256)) ([0946b7b](https://github.com/minekube/gate/commit/0946b7b6a1ff6b38576ab6ca6ab5391d4f5b997e))
+
+## [0.74.40](https://github.com/minekube/gate/compare/v0.74.39...v0.74.40) (2026-10-13)
+
+
+### Bug Fixes
+
+* **brigadier:** map Minecraft 26.3 command argument types ([#1229](https://github.com/minekube/gate/issues/1229)) ([785e704](https://github.com/minekube/gate/commit/785e7043c78f10e6a891d9cfcda270de4be89da7))
+
+## [0.74.39](https://github.com/minekube/gate/compare/v0.74.38...v0.74.39) (2026-10-11)
+
+
+### Bug Fixes
+
+* **deps:** update module golang.org/x/text to v0.43.0 ([#1252](https://github.com/minekube/gate/issues/1252)) ([ee0c404](https://github.com/minekube/gate/commit/ee0c4044d5f41c148be9f88429ded3454338e00f))
+
+## [0.74.38](https://github.com/minekube/gate/compare/v0.74.37...v0.74.38) (2026-10-11)
+
+
+### Bug Fixes
+
+* **deps:** update module golang.org/x/sync to v0.24.0 ([#1250](https://github.com/minekube/gate/issues/1250)) ([e3ecafa](https://github.com/minekube/gate/commit/e3ecafa28ce08eadea271b19d86ddbaf5d715211))
+
+## [0.74.37](https://github.com/minekube/gate/compare/v0.74.36...v0.74.37) (2026-10-11)
+
+
+### Bug Fixes
+
+* **deps:** update module go.opentelemetry.io/contrib/instrumentation/net/http/otelhttp to v0.72.0 ([#1248](https://github.com/minekube/gate/issues/1248)) ([e82d284](https://github.com/minekube/gate/commit/e82d28485eeb4b8f223259dd4968e108b80422ae))
+
+## [0.74.36](https://github.com/minekube/gate/compare/v0.74.35...v0.74.36) (2026-10-10)
+
+
+### Bug Fixes
+
+* **deps:** update module github.com/prometheus/client_golang to v1.25.0 ([#1245](https://github.com/minekube/gate/issues/1245)) ([bbc0953](https://github.com/minekube/gate/commit/bbc095358994c5f34bd3cb24d29884bd439586c2))
+
+## [0.74.35](https://github.com/minekube/gate/compare/v0.74.34...v0.74.35) (2026-10-10)
+
+
+### Bug Fixes
+
+* **deps:** update geyserlite to v0.5.32 ([#1244](https://github.com/minekube/gate/issues/1244)) ([33c0f0c](https://github.com/minekube/gate/commit/33c0f0cc0a949baabb818d55559f6b883e2ec636))
+
+## [0.74.34](https://github.com/minekube/gate/compare/v0.74.33...v0.74.34) (2026-10-10)
+
+
+### Bug Fixes
+
+* **deps:** update module connectrpc.com/otelconnect to v0.12.0 ([#1241](https://github.com/minekube/gate/issues/1241)) ([785eab2](https://github.com/minekube/gate/commit/785eab22c4e17a9a3603fd214524bbcd42911962))
+
+## [0.74.33](https://github.com/minekube/gate/compare/v0.74.32...v0.74.33) (2026-10-10)
+
+
+### Bug Fixes
+
+* **deps:** update dependency build.buf.gen:minekube_gate_grpc_java to v1.84.2.1.20241118150055.50fffb007499 ([#1239](https://github.com/minekube/gate/issues/1239)) ([88dd132](https://github.com/minekube/gate/commit/88dd13274aaeea369b3665b790f555f10038ee4a))
+
+## [0.74.32](https://github.com/minekube/gate/compare/v0.74.31...v0.74.32) (2026-10-09)
+
+
+### Bug Fixes
+
+* **deps:** update grpc-java monorepo to v1.84.2 ([#1236](https://github.com/minekube/gate/issues/1236)) ([34c418c](https://github.com/minekube/gate/commit/34c418c8d94d0d0548e97271bb1d89c62e68bd18))
+
+## [0.74.31](https://github.com/minekube/gate/compare/v0.74.30...v0.74.31) (2026-10-09)
+
+
+### Bug Fixes
+
+* **deps:** update dependency build.buf.gen:minekube_gate_grpc_java to v1.84.1.1.20241118150055.50fffb007499 ([#1234](https://github.com/minekube/gate/issues/1234)) ([dd5d74a](https://github.com/minekube/gate/commit/dd5d74a67e066c2e19190b173ed2a875179d55cd))
+
+## [0.74.30](https://github.com/minekube/gate/compare/v0.74.29...v0.74.30) (2026-10-08)
+
+
+### Bug Fixes
+
+* **deps:** update module go.minekube.com/vialite to v0.3.8 ([#1228](https://github.com/minekube/gate/issues/1228)) ([ffb5c85](https://github.com/minekube/gate/commit/ffb5c85e0376773c73ed6ebb7ae0c4dae577dec9))
+
+## [0.74.29](https://github.com/minekube/gate/compare/v0.74.28...v0.74.29) (2026-10-08)
+
+
+### Bug Fixes
+
+* **connect:** enable zero-config managed Bedrock identity handover ([#1231](https://github.com/minekube/gate/issues/1231)) ([653c83e](https://github.com/minekube/gate/commit/653c83e9799b24c6862958d14a55ccf397c05f53))
+
+## [0.74.28](https://github.com/minekube/gate/compare/v0.74.27...v0.74.28) (2026-09-27)
+
+
+### Bug Fixes
+
+* **netmc:** name the packet that closes a backend connection ([#1221](https://github.com/minekube/gate/issues/1221)) ([0a3f8e7](https://github.com/minekube/gate/commit/0a3f8e7ab87d4a1adb8246f5b3919b94f4498689))
+
+## [0.74.27](https://github.com/minekube/gate/compare/v0.74.26...v0.74.27) (2026-09-27)
+
+
+### Bug Fixes
+
+* **gate:** read the discovered config file with delete sharing too ([#1218](https://github.com/minekube/gate/issues/1218)) ([0322ec1](https://github.com/minekube/gate/commit/0322ec107698cdd763a564692e2a645df985b090))
+
+## [0.74.26](https://github.com/minekube/gate/compare/v0.74.25...v0.74.26) (2026-09-27)
+
+
+### Bug Fixes
+
+* **gate:** read config content with delete sharing so a Windows editor's save is not refused ([#1215](https://github.com/minekube/gate/issues/1215)) ([25a1c6f](https://github.com/minekube/gate/commit/25a1c6febb663a221d6383abbf1dc38cf1b4f48c))
+
+## [0.74.25](https://github.com/minekube/gate/compare/v0.74.24...v0.74.25) (2026-09-27)
+
+
+### Bug Fixes
+
+* **gate:** print the goroutine dump command on the SIGQUIT shutdown line ([#1210](https://github.com/minekube/gate/issues/1210)) ([eafaa5d](https://github.com/minekube/gate/commit/eafaa5dcccc5c5d28af13c51d24794d1846d6d2c))
+
+## [0.74.24](https://github.com/minekube/gate/compare/v0.74.23...v0.74.24) (2026-09-27)
+
+
+### Bug Fixes
+
+* **deps:** update geyserlite to v0.5.31 ([#1206](https://github.com/minekube/gate/issues/1206)) ([54ea897](https://github.com/minekube/gate/commit/54ea897aafbf2c411cdc93d7d8b85ec3101aa499))
+
+## [0.74.23](https://github.com/minekube/gate/compare/v0.74.22...v0.74.23) (2026-09-27)
+
+
+### Bug Fixes
+
+* **vialite:** bound and name a dynamic backend the translation bridge cannot reach ([#1205](https://github.com/minekube/gate/issues/1205)) ([8518bd6](https://github.com/minekube/gate/commit/8518bd6b9814dc7f9f7c2e6a632ea68a97c652a7))
+
+## [0.74.22](https://github.com/minekube/gate/compare/v0.74.21...v0.74.22) (2026-09-27)
+
+
+### Bug Fixes
+
+* **release:** don't let a merged commit's apostrophe stall the release-please auto-merge step ([#1203](https://github.com/minekube/gate/issues/1203)) ([6ed064e](https://github.com/minekube/gate/commit/6ed064e7b596def82d7e875a67ba42ce9e82422b))
+
+## [0.74.21](https://github.com/minekube/gate/compare/v0.74.20...v0.74.21) (2026-09-27)
+
+
+### Bug Fixes
+
+* **gate:** run Gate's event manager on a race-free wrapper ([#1201](https://github.com/minekube/gate/issues/1201)) ([ea61218](https://github.com/minekube/gate/commit/ea6121888ab872780d8445ba46a5441e6a262579))
+
+## [0.74.20](https://github.com/minekube/gate/compare/v0.74.19...v0.74.20) (2026-09-27)
+
+
+### Bug Fixes
+
+* **gate:** do not start a Connect runtime after Gate was asked to stop ([#1199](https://github.com/minekube/gate/issues/1199)) ([fb95a13](https://github.com/minekube/gate/commit/fb95a137d6879abd8164469fc32988d52180b651))
+
+## [0.74.19](https://github.com/minekube/gate/compare/v0.74.18...v0.74.19) (2026-09-27)
+
+
+### Bug Fixes
+
+* **gate:** stop and join the Connect runtime on shutdown and reload ([#1196](https://github.com/minekube/gate/issues/1196)) ([985ed44](https://github.com/minekube/gate/commit/985ed447dcede63e26ebca6bdef9c7040f4a134a))
+
+## [0.74.18](https://github.com/minekube/gate/compare/v0.74.17...v0.74.18) (2026-09-27)
+
+
+### Bug Fixes
+
+* name a dead ViaLite runtime and a backend that never answers ([#1194](https://github.com/minekube/gate/issues/1194)) ([1f07cf8](https://github.com/minekube/gate/commit/1f07cf848c010d93a3b1272508aa09c3a054a24a))
+
+## [0.74.17](https://github.com/minekube/gate/compare/v0.74.16...v0.74.17) (2026-09-27)
+
+
+### Bug Fixes
+
+* **deps:** update vialite to v0.3.7 ([#1192](https://github.com/minekube/gate/issues/1192)) ([4151a9b](https://github.com/minekube/gate/commit/4151a9b3bee2f7a5ac7c7ac15119a61dc88c8cbc))
+
+## [0.74.16](https://github.com/minekube/gate/compare/v0.74.15...v0.74.16) (2026-09-26)
+
+
+### Bug Fixes
+
+* **bedrock:** fail fast when the managed Bedrock UDP port is already in use ([#1190](https://github.com/minekube/gate/issues/1190)) ([189bf79](https://github.com/minekube/gate/commit/189bf7901156ab230cffacfae1b78cc77a8e2d50))
+
+## [0.74.15](https://github.com/minekube/gate/compare/v0.74.14...v0.74.15) (2026-09-26)
+
+
+### Bug Fixes
+
+* **deps:** update module connectrpc.com/otelconnect to v0.10.0 ([#1187](https://github.com/minekube/gate/issues/1187)) ([23cc482](https://github.com/minekube/gate/commit/23cc4820a23786a02470f88d7a8d69019213e811))
+
+## [0.74.14](https://github.com/minekube/gate/compare/v0.74.13...v0.74.14) (2026-09-26)
+
+
+### Bug Fixes
+
+* **deps:** update module go.minekube.com/vialite to v0.3.6 ([#1184](https://github.com/minekube/gate/issues/1184)) ([ac3a551](https://github.com/minekube/gate/commit/ac3a551152db477573aa4e2ac031796d10306fde))
+
+## [0.74.13](https://github.com/minekube/gate/compare/v0.74.12...v0.74.13) (2026-09-26)
+
+
+### Bug Fixes
+
+* **deps:** Update geyserlite to v0.5.30 ([#1181](https://github.com/minekube/gate/issues/1181)) ([667f351](https://github.com/minekube/gate/commit/667f3515193624d08c99df367ce9e42992679b6a))
+
+## [0.74.12](https://github.com/minekube/gate/compare/v0.74.11...v0.74.12) (2026-09-25)
+
+
+### Bug Fixes
+
+* **via:** document runtime resolution + log the resolved ViaLite runtime ([#1179](https://github.com/minekube/gate/issues/1179)) ([04466a4](https://github.com/minekube/gate/commit/04466a48c362ee43f6c73dc84ba34f9e98c028a1))
+
+## [0.74.11](https://github.com/minekube/gate/compare/v0.74.10...v0.74.11) (2026-09-22)
+
+
+### Bug Fixes
+
+* **deps:** update geyserlite to v0.5.29 ([#1176](https://github.com/minekube/gate/issues/1176)) ([fe5b4e3](https://github.com/minekube/gate/commit/fe5b4e3bd84c13d9ac4366793aaf9e814c09b985))
+
+## [0.74.10](https://github.com/minekube/gate/compare/v0.74.9...v0.74.10) (2026-09-21)
+
+
+### Bug Fixes
+
+* **bungeecord:** write the ServerIP port as the unsigned 16-bit value it is ([#1172](https://github.com/minekube/gate/issues/1172)) ([2464457](https://github.com/minekube/gate/commit/24644571eb4d1460175b2ae6bbb5d2933a99c9a7))
+
+## [0.74.9](https://github.com/minekube/gate/compare/v0.74.8...v0.74.9) (2026-09-21)
+
+
+### Bug Fixes
+
+* **netutil:** reject an out-of-range port instead of wrapping it into a uint16 ([#1168](https://github.com/minekube/gate/issues/1168)) ([63608cd](https://github.com/minekube/gate/commit/63608cd85e08630b06fd2f044869f30ca8f522ed))
+
+## [0.74.8](https://github.com/minekube/gate/compare/v0.74.7...v0.74.8) (2026-09-21)
+
+
+### Bug Fixes
+
+* **java:** make the login RSA key size configurable (auth.privateKeyBits) and lift the packet bounds that pinned it to 1024 bits ([#1162](https://github.com/minekube/gate/issues/1162)) ([439925e](https://github.com/minekube/gate/commit/439925eecf3195c095ed66e4f2682f495063dc0f))
+
+## [0.74.7](https://github.com/minekube/gate/compare/v0.74.6...v0.74.7) (2026-09-21)
+
+
+### Bug Fixes
+
+* **java:** read the handshake port as an unsigned 16-bit value ([#1160](https://github.com/minekube/gate/issues/1160)) ([e6cdb95](https://github.com/minekube/gate/commit/e6cdb95fef1253bf16661d536127ffa0f81d863d))
+
+## [0.74.6](https://github.com/minekube/gate/compare/v0.74.5...v0.74.6) (2026-09-19)
+
+
+### Bug Fixes
+
+* **deps:** update module go.uber.org/atomic to v1.12.0 ([#1138](https://github.com/minekube/gate/issues/1138)) ([c20bc6d](https://github.com/minekube/gate/commit/c20bc6d5b7bbb472c77bc1655e4cde02fb70a47c))
+
+## [0.74.5](https://github.com/minekube/gate/compare/v0.74.4...v0.74.5) (2026-09-19)
+
+
+### Bug Fixes
+
+* **deps:** update module github.com/pires/go-proxyproto to v0.15.0 ([#907](https://github.com/minekube/gate/issues/907)) ([f2479d9](https://github.com/minekube/gate/commit/f2479d9ff582ec5cb8d1e7327924d581074c9cc8))
+
+## [0.74.4](https://github.com/minekube/gate/compare/v0.74.3...v0.74.4) (2026-09-19)
+
+
+### Bug Fixes
+
+* **deps:** update module github.com/prometheus/client_golang to v1.24.1 ([#1049](https://github.com/minekube/gate/issues/1049)) ([1e7152f](https://github.com/minekube/gate/commit/1e7152f366fe9423d01b1b2a6f8190686211237b))
+
+## [0.74.3](https://github.com/minekube/gate/compare/v0.74.2...v0.74.3) (2026-09-19)
+
+
+### Bug Fixes
+
+* **deps:** update module go.minekube.com/vialite to v0.3.1 ([#1149](https://github.com/minekube/gate/issues/1149)) ([b64b716](https://github.com/minekube/gate/commit/b64b71616a87f7b8fa87d72f63189c91f0640394))
+
+## [0.74.2](https://github.com/minekube/gate/compare/v0.74.1...v0.74.2) (2026-09-19)
+
+
+### Bug Fixes
+
+* **ci:** run gohawk on a pinned Go 1.27 toolchain and guard pinned tool toolchains ([#1145](https://github.com/minekube/gate/issues/1145)) ([3b43a98](https://github.com/minekube/gate/commit/3b43a98e04e46b241907a89a51b419d3911710f2))
+
+## [0.74.1](https://github.com/minekube/gate/compare/v0.74.0...v0.74.1) (2026-09-19)
+
+
+### Bug Fixes
+
+* **deps:** refresh the vulnerable dependency set (grpc 1.84.0, x/net 0.59.0, x/image 0.46.0, otel exporters 1.46.0, docs/example lockfiles) ([#1144](https://github.com/minekube/gate/issues/1144)) ([b5d23f0](https://github.com/minekube/gate/commit/b5d23f0b298e4bf626e6c13995b3af9c6c1ca4d7))
+
+## [0.74.0](https://github.com/minekube/gate/compare/v0.73.14...v0.74.0) (2026-09-18)
+
+
+### Features
+
+* add Minecraft 26.3 (protocol 777) support + fail-closed unknown-protocol handling ([#1139](https://github.com/minekube/gate/issues/1139)) ([37e1c80](https://github.com/minekube/gate/commit/37e1c80370f30e755495c989855845dae7909440))
+
+## [0.73.14](https://github.com/minekube/gate/compare/v0.73.13...v0.73.14) (2026-09-18)
+
+
+### Bug Fixes
+
+* **deps:** update dependency com.google.protobuf:protobuf-java to v4.36.2 ([#1135](https://github.com/minekube/gate/issues/1135)) ([8cd6a87](https://github.com/minekube/gate/commit/8cd6a877bb8676e11fbc021c92932402f8b67920))
+
+## [0.73.13](https://github.com/minekube/gate/compare/v0.73.12...v0.73.13) (2026-09-13)
+
+
+### Bug Fixes
+
+* **proxy:** block reserved names for unauthenticated offline identities ([#1116](https://github.com/minekube/gate/issues/1116)) ([8532ded](https://github.com/minekube/gate/commit/8532dedd3d679788f277772ce12c28554b0f151d)), closes [#1113](https://github.com/minekube/gate/issues/1113)
+
+## [0.73.12](https://github.com/minekube/gate/compare/v0.73.11...v0.73.12) (2026-09-13)
+
+
+### Bug Fixes
+
+* **proxy:** keep accepted-connection wrappers transparent to interface probing ([#1111](https://github.com/minekube/gate/issues/1111)) ([c0bd031](https://github.com/minekube/gate/commit/c0bd03134edf73503e0c7e240e30962b336d2edb)), closes [#1081](https://github.com/minekube/gate/issues/1081)
+
+## [0.73.11](https://github.com/minekube/gate/compare/v0.73.10...v0.73.11) (2026-09-13)
+
+
+### Bug Fixes
+
+* **deps:** update module github.com/go-faker/faker/v4 to v4.12.0 ([#1109](https://github.com/minekube/gate/issues/1109)) ([456cfcc](https://github.com/minekube/gate/commit/456cfcc7f6cd5a8e8f61cc12aeb2a67f24496b6d))
+
+## [0.73.10](https://github.com/minekube/gate/compare/v0.73.9...v0.73.10) (2026-09-10)
+
+
+### Bug Fixes
+
+* **deps:** update geyserlite to v0.5.27 ([#1101](https://github.com/minekube/gate/issues/1101)) ([2af824b](https://github.com/minekube/gate/commit/2af824b47394b7c7ffc03b9dc7fa4511e502cb7b))
+
+## [0.73.9](https://github.com/minekube/gate/compare/v0.73.8...v0.73.9) (2026-09-10)
+
+
+### Bug Fixes
+
+* **deps:** update module golang.org/x/time to v0.16.0 ([#1095](https://github.com/minekube/gate/issues/1095)) ([a5c205e](https://github.com/minekube/gate/commit/a5c205e09d355dcf4b58ece2f3d1e03870a4de3d))
+
+## [0.73.8](https://github.com/minekube/gate/compare/v0.73.7...v0.73.8) (2026-09-10)
+
+
+### Bug Fixes
+
+* **deps:** update module golang.org/x/text to v0.42.0 ([#1094](https://github.com/minekube/gate/issues/1094)) ([9683664](https://github.com/minekube/gate/commit/96836649053ad0edd688c4999bd6f8916b072556))
+
+## [0.73.7](https://github.com/minekube/gate/compare/v0.73.6...v0.73.7) (2026-09-09)
+
+
+### Bug Fixes
+
+* **deps:** update module connectrpc.com/connect to v1.21.0 ([#1090](https://github.com/minekube/gate/issues/1090)) ([26b3280](https://github.com/minekube/gate/commit/26b3280d0cccaa7f1b4d06852910655570654cb3))
+
+## [0.73.6](https://github.com/minekube/gate/compare/v0.73.5...v0.73.6) (2026-09-09)
+
+
+### Bug Fixes
+
+* **deps:** update module buf.build/gen/go/minekube/gate/connectrpc/go to v1.21.0-20250516132630-2a0c7768e191.1 ([#1089](https://github.com/minekube/gate/issues/1089)) ([8e200bb](https://github.com/minekube/gate/commit/8e200bba268a3c96c30af8abd8fd810193733755))
+
+## [0.73.5](https://github.com/minekube/gate/compare/v0.73.4...v0.73.5) (2026-09-08)
+
+
+### Bug Fixes
+
+* **deps:** update module golang.org/x/sync to v0.23.0 ([#1009](https://github.com/minekube/gate/issues/1009)) ([7f44c40](https://github.com/minekube/gate/commit/7f44c40c4d0ed83b803acb6105ad5bc7f482cdee))
+
+## [0.73.4](https://github.com/minekube/gate/compare/v0.73.3...v0.73.4) (2026-09-05)
+
+
+### Bug Fixes
+
+* **deps:** update module golang.org/x/time to v0.15.0 ([#1010](https://github.com/minekube/gate/issues/1010)) ([a8e2677](https://github.com/minekube/gate/commit/a8e26774b9e47de69e84254422d16da37da227bf))
+
+## [0.73.3](https://github.com/minekube/gate/compare/v0.73.2...v0.73.3) (2026-09-05)
+
+
+### Bug Fixes
+
+* **deps:** update module golang.org/x/text to v0.41.0 ([#1013](https://github.com/minekube/gate/issues/1013)) ([c8bf2b6](https://github.com/minekube/gate/commit/c8bf2b6c654a41edbe9a28d058fe42ae81c79de6))
+
+## [0.73.2](https://github.com/minekube/gate/compare/v0.73.1...v0.73.2) (2026-09-05)
+
+
+### Bug Fixes
+
+* **deps:** update module github.com/go-faker/faker/v4 to v4.11.0 ([#1005](https://github.com/minekube/gate/issues/1005)) ([c24102b](https://github.com/minekube/gate/commit/c24102b7035d68f055eb82a6c916a10b79ee4b87))
+
+## [0.73.1](https://github.com/minekube/gate/compare/v0.73.0...v0.73.1) (2026-09-05)
+
+
+### Bug Fixes
+
+* **deps:** update dependency build.buf.gen:minekube_gate_grpc_java to v1.84.0.2.20241118150055.50fffb007499 ([#1052](https://github.com/minekube/gate/issues/1052)) ([f14ceae](https://github.com/minekube/gate/commit/f14ceae747d992fa5aeb3aa15b17a8040b4b1ea6))
+
+## [0.73.0](https://github.com/minekube/gate/compare/v0.72.6...v0.73.0) (2026-09-05)
+
+
+### Features
+
+* scope offline username blacklist to Connect ([#1069](https://github.com/minekube/gate/issues/1069)) ([8a45711](https://github.com/minekube/gate/commit/8a45711b547fbe6b5033c525119dc77e463a377f))
+
+## [0.72.6](https://github.com/minekube/gate/compare/v0.72.5...v0.72.6) (2026-09-04)
+
+
+### Bug Fixes
+
+* **bedrock:** fail closed when managed listener exits ([#1063](https://github.com/minekube/gate/issues/1063)) ([67ec00d](https://github.com/minekube/gate/commit/67ec00dd6445d64b4a2d5a8dc9b43c50ea519bc5))
+
+## [0.72.5](https://github.com/minekube/gate/compare/v0.72.4...v0.72.5) (2026-09-04)
+
+
+### Bug Fixes
+
+* **deps:** update module buf.build/gen/go/minekube/gate/protocolbuffers/go to v1.36.12-20250516132630-2a0c7768e191.2 ([#1059](https://github.com/minekube/gate/issues/1059)) ([53fbbc8](https://github.com/minekube/gate/commit/53fbbc8fba980d0f772a99425e8fdb007923be7f))
+
+## [0.72.4](https://github.com/minekube/gate/compare/v0.72.3...v0.72.4) (2026-09-03)
+
+
+### Bug Fixes
+
+* **deps:** update grpc-java monorepo to v1.84.0 ([#1047](https://github.com/minekube/gate/issues/1047)) ([ca49f73](https://github.com/minekube/gate/commit/ca49f7302b62089b887c0742465531195ad1d54f))
+
+## [0.72.3](https://github.com/minekube/gate/compare/v0.72.2...v0.72.3) (2026-09-03)
+
+
+### Bug Fixes
+
+* **deps:** update module github.com/prometheus/client_model to v0.6.3 ([#1054](https://github.com/minekube/gate/issues/1054)) ([958cc29](https://github.com/minekube/gate/commit/958cc29a51aaa2d71f50113b1c88cd7c02cb3764))
+
+## [0.72.2](https://github.com/minekube/gate/compare/v0.72.1...v0.72.2) (2026-09-03)
+
+
+### Bug Fixes
+
+* **connect:** back off watch 401s with recoverable cold probes ([#976](https://github.com/minekube/gate/issues/976)) ([3b877c1](https://github.com/minekube/gate/commit/3b877c17e4bcbe0c59e008731135d3439735942d))
+
+## [0.72.1](https://github.com/minekube/gate/compare/v0.72.0...v0.72.1) (2026-09-03)
+
+
+### Bug Fixes
+
+* **deps:** Update geyserlite to v0.5.26 ([#990](https://github.com/minekube/gate/issues/990)) ([078355b](https://github.com/minekube/gate/commit/078355be658d094de4ce2547eeb4058c0fb92e0e))
+
+## [0.72.0](https://github.com/minekube/gate/compare/v0.71.16...v0.72.0) (2026-09-02)
+
+
+### Features
+
+* **telemetry:** observe privacy-safe Java connection bytes ([#1045](https://github.com/minekube/gate/issues/1045)) ([10e7c0e](https://github.com/minekube/gate/commit/10e7c0e83f3d6070cec8a64bdb52ff9209214723))
+
+## [0.71.16](https://github.com/minekube/gate/compare/v0.71.15...v0.71.16) (2026-09-02)
+
+
+### Bug Fixes
+
+* **java:** block unsafe offline usernames ([#1041](https://github.com/minekube/gate/issues/1041)) ([5cbb170](https://github.com/minekube/gate/commit/5cbb170a590c9507203d683ce32783d662736ed4))
+
+## [0.71.15](https://github.com/minekube/gate/compare/v0.71.14...v0.71.15) (2026-09-01)
+
+
+### Bug Fixes
+
+* **deps:** update dependency com.google.protobuf:protobuf-java to v4.36.1 ([#1032](https://github.com/minekube/gate/issues/1032)) ([156ff90](https://github.com/minekube/gate/commit/156ff9026eda4c1c1d2e197ef0418137595f37e8))
+
+## [0.71.14](https://github.com/minekube/gate/compare/v0.71.13...v0.71.14) (2026-09-01)
+
+
+### Bug Fixes
+
+* **deps:** update module github.com/fsnotify/fsnotify to v1.10.1 ([#1004](https://github.com/minekube/gate/issues/1004)) ([6e493ef](https://github.com/minekube/gate/commit/6e493ef3a20ad58480f8772cb03f8e62e9e08e69))
+
+## [0.71.13](https://github.com/minekube/gate/compare/v0.71.12...v0.71.13) (2026-08-31)
+
+
+### Bug Fixes
+
+* **deps:** update grpc-java monorepo to v1.83.1 ([#1003](https://github.com/minekube/gate/issues/1003)) ([d6fcf88](https://github.com/minekube/gate/commit/d6fcf8823522d27da7946f101f41c7a93e23a9b2))
+
+## [0.71.12](https://github.com/minekube/gate/compare/v0.71.11...v0.71.12) (2026-08-31)
+
+
+### Bug Fixes
+
+* **deps:** update dependency com.google.protobuf:protobuf-java to v4.36.0 ([#1002](https://github.com/minekube/gate/issues/1002)) ([3583c11](https://github.com/minekube/gate/commit/3583c1134da4ef287bd44968212098e35c58b7ea))
+
+## [0.71.11](https://github.com/minekube/gate/compare/v0.71.10...v0.71.11) (2026-08-31)
+
+
+### Bug Fixes
+
+* **deps:** update dependency build.buf.gen:minekube_gate_grpc_java to v1.83.1.1.20241118150055.50fffb007499 ([#1001](https://github.com/minekube/gate/issues/1001)) ([62ce7c5](https://github.com/minekube/gate/commit/62ce7c5b40b23f324c266354283ac3eced63a1ea))
+
+## [0.71.10](https://github.com/minekube/gate/compare/v0.71.9...v0.71.10) (2026-08-29)
+
+
+### Bug Fixes
+
+* **deps:** update module google.golang.org/protobuf to v1.36.12 ([#993](https://github.com/minekube/gate/issues/993)) ([9a8f9cf](https://github.com/minekube/gate/commit/9a8f9cff31c9932ad4e3c487c08ddaae2e6c8a23))
+
+## [0.71.9](https://github.com/minekube/gate/compare/v0.71.8...v0.71.9) (2026-08-29)
+
+
+### Bug Fixes
+
+* **deps:** update module go.opentelemetry.io/contrib/instrumentation/net/http/otelhttp to v0.71.0 ([#1008](https://github.com/minekube/gate/issues/1008)) ([a1d71da](https://github.com/minekube/gate/commit/a1d71daf30d5e8c95951d775319a18ebfbd1c4c5))
+
+## [0.71.8](https://github.com/minekube/gate/compare/v0.71.7...v0.71.8) (2026-08-29)
+
+
+### Bug Fixes
+
+* **deps:** update module github.com/go-logr/logr to v1.4.4 ([#992](https://github.com/minekube/gate/issues/992)) ([870727d](https://github.com/minekube/gate/commit/870727da2e8794686db2322000acb02e198351a4))
+
+## [0.71.7](https://github.com/minekube/gate/compare/v0.71.6...v0.71.7) (2026-08-29)
+
+
+### Bug Fixes
+
+* **deps:** update module buf.build/gen/go/minekube/gate/protocolbuffers/go to v1.36.12-20250516132630-2a0c7768e191.1 ([#991](https://github.com/minekube/gate/issues/991)) ([3366ecb](https://github.com/minekube/gate/commit/3366ecb61940c2f1ce3a46df5fbbfe993a437985))
+
+## [0.71.6](https://github.com/minekube/gate/compare/v0.71.5...v0.71.6) (2026-08-28)
+
+
+### Bug Fixes
+
+* **deps:** update geyserlite to v0.5.24 ([#995](https://github.com/minekube/gate/issues/995)) ([759d1b1](https://github.com/minekube/gate/commit/759d1b16818ea7a30251e4bb360867179c7b00fb))
+
+## [0.71.5](https://github.com/minekube/gate/compare/v0.71.4...v0.71.5) (2026-08-28)
+
+
+### Bug Fixes
+
+* **ci:** sequence moxy bump after verified release publish ([#983](https://github.com/minekube/gate/issues/983)) ([68e0e2e](https://github.com/minekube/gate/commit/68e0e2e9e9b8c0ed5d850178e834dd38aac91a54))
+* **ci:** sequence moxy bump after verified release publish ([#983](https://github.com/minekube/gate/issues/983)) ([68e0e2e](https://github.com/minekube/gate/commit/68e0e2e9e9b8c0ed5d850178e834dd38aac91a54))
+
+## [0.71.4](https://github.com/minekube/gate/compare/v0.71.3...v0.71.4) (2026-08-28)
+
+
+### Bug Fixes
+
+* **deps:** Update geyserlite to v0.5.22 ([#982](https://github.com/minekube/gate/issues/982)) ([7244b2e](https://github.com/minekube/gate/commit/7244b2e71f2e22053eecb5be7913c97c667f3e15))
+
+## [0.71.3](https://github.com/minekube/gate/compare/v0.71.2...v0.71.3) (2026-08-17)
+
+
+### Bug Fixes
+
+* **bedrock:** apply linked Floodgate Java identity on the direct listener ([#977](https://github.com/minekube/gate/issues/977)) ([fc908de](https://github.com/minekube/gate/commit/fc908de35dec6a17a14a859c01de1f32fbca1449))
+
+## [0.71.2](https://github.com/minekube/gate/compare/v0.71.1...v0.71.2) (2026-08-13)
+
+
+### Bug Fixes
+
+* **deps:** update geyserlite to v0.5.11 ([#973](https://github.com/minekube/gate/issues/973)) ([2248a22](https://github.com/minekube/gate/commit/2248a22ec4deba9dfa5821edd24ac2ba32063a2c))
+
 ## [0.71.1](https://github.com/minekube/gate/compare/v0.71.0...v0.71.1) (2026-08-07)
 
 
