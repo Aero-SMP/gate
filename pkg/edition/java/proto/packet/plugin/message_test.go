@@ -30,7 +30,7 @@ func decodeMessage(t *testing.T, dir proto.Direction, data *bytes.Buffer) error 
 // A serverbound plugin message larger than the vanilla 32767-byte limit must be
 // rejected so a client cannot abuse it.
 func TestDecodeServerboundPluginMessageRejectsOversized(t *testing.T) {
-	buf := buildModernMessage(t, "minecraft:brand", 32768)
+	buf := buildModernMessage(t, "minecraft:brand", 128*1024+1)
 	if err := decodeMessage(t, proto.ServerBound, buf); err == nil {
 		t.Fatal("expected error decoding oversized serverbound plugin message, got nil")
 	}

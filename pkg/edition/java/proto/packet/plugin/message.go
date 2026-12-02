@@ -13,7 +13,7 @@ import (
 // plugin message payload. This matches the vanilla client limit; rejecting
 // larger serverbound payloads prevents a client from abusing plugin messages.
 // Clientbound payloads (proxy<-backend) are not subject to this limit.
-const MaxServerboundPayloadSize = 32767
+const MaxServerboundPayloadSize = 128 * 1024
 
 // Message is a Minecraft plugin message packet.
 type Message struct {
