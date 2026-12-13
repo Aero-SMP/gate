@@ -110,9 +110,8 @@ func newBarViewer(viewer Viewer, bar *bossBar) *barViewer {
 
 func (b *bossBar) Viewers() []Viewer {
 	b.mu.RLock()
-	viewers := b.viewers
-	b.mu.RUnlock()
-	return toSlice(viewers)
+	defer b.mu.RUnlock()
+	return toSlice(b.viewers)
 }
 
 var _ BossBar = (*bossBar)(nil)
