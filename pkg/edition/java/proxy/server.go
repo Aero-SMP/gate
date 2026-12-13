@@ -62,7 +62,10 @@ func (p *players) Len() int {
 // Range loops through the player list.
 func (p *players) Range(fn func(p Player) bool) {
 	p.mu.RLock()
-	list := p.list
+	list := make([]*connectedPlayer, 0, len(p.list))
+	for _, player := range p.list {
+		list = append(list, player)
+	}
 	p.mu.RUnlock()
 	for _, player := range list {
 		if !fn(player) {
@@ -95,7 +98,12 @@ func (p *players) add(players ...*connectedPlayer) {
 func (p *players) remove(players ...*connectedPlayer) {
 	p.mu.Lock()
 	for _, player := range players {
-		delete(p.list, player.ID())
+		// Only remove the registration if it still belongs to this connection.
+		// A reconnect or server switch may have registered a replacement with
+		// the same UUID; a stale teardown must not remove it.
+		if p.list[player.ID()] == player {
+			delete(p.list, player.ID())
+		}
 	}
 	p.mu.Unlock()
 }

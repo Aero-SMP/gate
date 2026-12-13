@@ -672,7 +672,10 @@ func (p *Proxy) Unregister(info ServerInfo) bool {
 // in parallel and waits until all players have been disconnected.
 func (p *Proxy) DisconnectAll(reason component.Component) {
 	p.muP.RLock()
-	players := p.playerIDs
+	players := make([]*connectedPlayer, 0, len(p.playerIDs))
+	for _, player := range p.playerIDs {
+		players = append(players, player)
+	}
 	p.muP.RUnlock()
 
 	var wg sync.WaitGroup
@@ -799,12 +802,11 @@ func (p *Proxy) PlayerCount() int {
 // Players returns all players on the proxy.
 func (p *Proxy) Players() []Player {
 	p.muP.RLock()
-	playerIDs := p.playerIDs
-	p.muP.RUnlock()
-	pls := make([]Player, 0, len(playerIDs))
-	for _, player := range playerIDs {
+	pls := make([]Player, 0, len(p.playerIDs))
+	for _, player := range p.playerIDs {
 		pls = append(pls, player)
 	}
+	p.muP.RUnlock()
 	return pls
 }
 
@@ -896,10 +898,20 @@ retry:
 
 // unregisters a connected player
 func (p *Proxy) unregisterConnection(player *connectedPlayer) (found bool) {
+	id := player.ID()
+	lowerName := strings.ToLower(player.Username())
 	p.muP.Lock()
-	_, found = p.playerIDs[player.ID()]
-	delete(p.playerNames, strings.ToLower(player.Username()))
-	delete(p.playerIDs, player.ID())
+	// A reconnect may have replaced this player's registration before the old
+	// connection finishes tearing down. Only remove the entries that still
+	// point at this exact connection; otherwise the stale teardown would drop
+	// the live replacement's registration.
+	if p.playerIDs[id] == player {
+		delete(p.playerIDs, id)
+		found = true
+	}
+	if p.playerNames[lowerName] == player {
+		delete(p.playerNames, lowerName)
+	}
 	empty := len(p.playerIDs) == 0
 	p.muP.Unlock()
 	if empty {
@@ -918,22 +930,18 @@ func (p *Proxy) sessionID() uuid.UUID {
 }
 
 func (p *Proxy) resetSessionIDIfEmpty() {
+	// Hold the read lock while resetting so a connection cannot register in
+	// between the emptiness check and the reset. registerConnection needs the
+	// write lock, so the proxy cannot become non-empty underneath us.
 	p.muP.RLock()
-	empty := len(p.playerIDs) == 0
-	p.muP.RUnlock()
-	if !empty {
+	defer p.muP.RUnlock()
+	if len(p.playerIDs) != 0 {
 		return
 	}
 
 	p.sessionIDMu.Lock()
-	defer p.sessionIDMu.Unlock()
-
-	p.muP.RLock()
-	empty = len(p.playerIDs) == 0
-	p.muP.RUnlock()
-	if empty {
-		p.currentSessionID = uuid.Nil
-	}
+	p.currentSessionID = uuid.Nil
+	p.sessionIDMu.Unlock()
 }
 
 //
