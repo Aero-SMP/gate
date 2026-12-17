@@ -148,7 +148,7 @@ type connectedPlayer struct {
 	// due to another connection logging in with the same GameProfile.
 	disconnectDueToDuplicateConnection atomic.Bool
 	clientsideChannels                 *sets.CappedSet[string]
-	pendingConfigurationSwitch         bool
+	pendingConfigurationSwitch         atomic.Bool
 
 	tabList        internaltablist.InternalTabList // Player's tab list
 	bossBarManager *bossBarManager                 // Boss bar manager for 1.20.2+
@@ -710,7 +710,7 @@ func (p *connectedPlayer) switchToConfigState() {
 		p.log.Error(err, "error writing config packet")
 	}
 
-	p.pendingConfigurationSwitch = true
+	p.pendingConfigurationSwitch.Store(true)
 	p.MinecraftConn.Writer().SetState(state.Config)
 	// Make sure we don't send any play packets to the player after update start
 	p.MinecraftConn.EnablePlayPacketQueue()

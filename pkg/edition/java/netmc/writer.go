@@ -27,12 +27,10 @@ type Writer interface {
 
 // NewWriter returns a new packet writer.
 func NewWriter(conn net.Conn, direction proto.Direction, writeTimeout time.Duration, compressionLevel int, log logr.Logger) Writer {
-	writeBuf := bufio.NewWriter(conn)
+	writeBuf := bufio.NewWriter(deadlineWriter{conn, writeTimeout})
 	return &writer{
 		log:              log.WithName("writer"),
-		writeTimeout:     writeTimeout,
 		compressionLevel: compressionLevel,
-		c:                conn,
 		writeBuf:         writeBuf,
 		Encoder:          codec.NewEncoder(writeBuf, direction, log.V(2)),
 	}
@@ -40,19 +38,27 @@ func NewWriter(conn net.Conn, direction proto.Direction, writeTimeout time.Durat
 
 type writer struct {
 	log              logr.Logger
-	writeTimeout     time.Duration
 	compressionLevel int
-	c                net.Conn // underlying connection
 	writeBuf         *bufio.Writer
 	*codec.Encoder
 }
 
-func (w *writer) Flush() (err error) {
-	// Handle err in case the connection is
-	// already closed and can't write to.
-	if err = w.c.SetWriteDeadline(time.Now().Add(w.writeTimeout)); err != nil {
-		return err
+// A large frame or a full buffer can write to the socket before Flush.
+// Set a fresh deadline at the actual write, inside the encoder lock, so
+// another sender queued behind a stalled write cannot extend its deadline.
+type deadlineWriter struct {
+	conn    net.Conn
+	timeout time.Duration
+}
+
+func (w deadlineWriter) Write(p []byte) (int, error) {
+	if err := w.conn.SetWriteDeadline(time.Now().Add(w.timeout)); err != nil {
+		return 0, err
 	}
+	return w.conn.Write(p)
+}
+
+func (w *writer) Flush() error {
 	// Must flush in sync with encoder, or we may get an
 	// io.ErrShortWrite when flushing while encoder is already writing.
 	return w.Encoder.Sync(w.writeBuf.Flush)

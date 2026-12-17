@@ -969,7 +969,7 @@ func (c *clientPlaySessionHandler) updateTimeKeeper(t time.Time) bool {
 }
 
 func (c *clientPlaySessionHandler) handleFinishedUpdate(p *config.FinishedUpdate) {
-	if !c.player.pendingConfigurationSwitch {
+	if !c.player.pendingConfigurationSwitch.Swap(false) {
 		c.log.V(1).Info("not expecting reconfiguration")
 		return
 	}

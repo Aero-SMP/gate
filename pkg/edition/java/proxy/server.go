@@ -354,7 +354,7 @@ func (s *serverConnection) dial(ctx context.Context) (net.Conn, error) {
 		if sd, ok = s.Server().(ServerDialer); !ok {
 			dstAddr := s.Server().ServerInfo().Addr()
 			span.SetAttributes(attribute.Stringer("server.addr", dstAddr))
-			var d net.Dialer
+			d := net.Dialer{Timeout: time.Duration(s.config().ConnectionTimeout)}
 			conn, err := d.DialContext(ctx, "tcp", dstAddr.String())
 			if err != nil {
 				return nil, err
@@ -477,8 +477,8 @@ func (s *serverConnection) connect(ctx context.Context) (result *connectionResul
 	)
 	serverMc, readLoop := netmc.NewMinecraftConn(
 		logCtx, conn, proto.ClientBound,
-		time.Duration(s.config().ReadTimeout)*time.Millisecond,
-		time.Duration(s.config().ConnectionTimeout)*time.Millisecond,
+		time.Duration(s.config().ReadTimeout),
+		time.Duration(s.config().ConnectionTimeout),
 		s.config().Compression.Level,
 		nil, // backend connections are trusted; no serverbound rate limit
 	)

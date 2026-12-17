@@ -441,37 +441,22 @@ func (c *minecraftConn) closeKnown(markKnown bool) (err error) {
 	return err
 }
 
-// CloseWith closes the connection after writing the packet.
+// CloseWith gives a disconnect packet a short chance to reach the peer.
+// A client that stops reading must not hold up the caller or registration
+// cleanup, even if a different packet already owns the encoder lock.
 func CloseWith(c MinecraftConn, packet proto.Packet) (err error) {
 	if Closed(c) {
 		return ErrClosedConn
 	}
-	defer func() {
-		err = c.Close()
-	}()
-
-	//c.mu.Lock()
-	//p := c.protocol
-	//s := c.state
-	//c.mu.Unlock()
-
-	//is18 := p.GreaterEqual(proto.Minecraft_1_8)
-	//isLegacyPing := s == state.Handshake || s == state.Status
-	//if is18 || isLegacyPing {
 	if mc, ok := c.(*minecraftConn); ok {
 		mc.knownDisconnect.Store(true)
 	}
+	timer := time.AfterFunc(time.Second, func() { _ = c.Close() })
+	defer func() {
+		timer.Stop()
+		err = c.Close()
+	}()
 	_ = c.WritePacket(packet)
-	//} else {
-	// ??? 1.7.x versions have a race condition with switching protocol versions,
-	// so just explicitly close the connection after a short while.
-	// c.setAutoReading(false)
-	//go func() {
-	//	time.Sleep(time.Millisecond * 250)
-	//	c.knownDisconnect.Store(true)
-	//	_ = c.WritePacket(packet)
-	//}()
-	//}
 	return
 }
 

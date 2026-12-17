@@ -776,8 +776,8 @@ func (p *Proxy) HandleConn(raw net.Conn) {
 	limiter := packetlimiter.New(pl.PacketsPerSecond, pl.BytesPerSecond, time.Duration(pl.Interval))
 	conn, readLoop := netmc.NewMinecraftConn(
 		ctx, raw, proto.ServerBound,
-		time.Duration(p.config().ReadTimeout)*time.Millisecond,
-		time.Duration(p.config().ConnectionTimeout)*time.Millisecond,
+		time.Duration(p.config().ReadTimeout),
+		time.Duration(p.config().ConnectionTimeout),
 		p.config().Compression.Level,
 		limiter,
 	)
@@ -978,8 +978,11 @@ func BroadcastMessage(sinks []MessageSink, msg component.Component) {
 //
 //
 
-func withConnectionTimeout(parent context.Context, cfg *config.Config) (context.Context, context.CancelFunc) {
-	return context.WithTimeout(parent, time.Duration(cfg.ConnectionTimeout)*time.Millisecond)
+// Modded clients can need several round trips to enter play. Use the
+// read budget for the handshake, keeping individual writes and TCP dials
+// on the shorter connection timeout. Earlier caller deadlines still win.
+func withHandshakeTimeout(parent context.Context, cfg *config.Config) (context.Context, context.CancelFunc) {
+	return context.WithTimeout(parent, time.Duration(cfg.ReadTimeout))
 }
 
 type (

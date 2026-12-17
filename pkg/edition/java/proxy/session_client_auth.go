@@ -256,7 +256,7 @@ func (a *authSessionHandler) connectToInitialServer(player *connectedPlayer) {
 		player.Disconnect(noAvailableServers) // Will call Disconnected() in InitialConnectSessionHandler
 		return
 	}
-	ctx, cancel := withConnectionTimeout(player.Context(), a.config())
+	ctx, cancel := withHandshakeTimeout(player.Context(), a.config())
 	defer cancel()
 	player.CreateConnectionRequest(chooseServer.InitialServer()).ConnectWithIndication(ctx)
 }

@@ -316,17 +316,38 @@ func (b *backendLoginSessionHandler) handleServerLoginSuccess() {
 				return
 			}
 		}
-		csh, ok := ash.(*clientPlaySessionHandler)
-		if ok {
-			serverMc.SetAutoReading(false)
-			csh.doSwitch().ThenAccept(func(any) {
-				if flushErr := finishClientConfigSwitch(player, b.serverConn); flushErr != nil {
-					fail(flushErr)
-					return
-				}
-				serverMc.SetAutoReading(true)
-			})
+		if csh, ok := ash.(*clientPlaySessionHandler); ok {
+			if err := b.awaitConfigSwitch(serverMc, csh); err != nil {
+				fail(err)
+			}
 		}
+	}
+}
+
+// This runs on the backend read loop. Wait here instead of disabling reads
+// indefinitely while the client switches out of play. A silent client would
+// otherwise hide even an EOF from the fallback server.
+func (b *backendLoginSessionHandler) awaitConfigSwitch(serverMc netmc.MinecraftConn, csh *clientPlaySessionHandler) error {
+	player := b.serverConn.player
+	ctx, cancel := withHandshakeTimeout(b.requestCtx.Context, b.config())
+	defer cancel()
+
+	ack := make(chan struct{})
+	csh.doSwitch().ThenAccept(func(any) { close(ack) })
+	select {
+	case <-ack:
+		return finishClientConfigSwitch(player, b.serverConn)
+	case <-player.Context().Done():
+		return netmc.ErrClosedConn
+	case <-serverMc.Context().Done():
+		return netmc.ErrClosedConn
+	case <-ctx.Done():
+		// Once StartUpdate is sent, a second redirect on this connection
+		// cannot safely reuse the unfinished switch. Close only its owner.
+		if player.connectionInFlight() == b.serverConn && player.Active() {
+			_ = player.Close()
+		}
+		return fmt.Errorf("waiting for client configuration acknowledgement: %w", ctx.Err())
 	}
 }
 
